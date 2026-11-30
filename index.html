@@ -5,55 +5,47 @@
 <meta charset="UTF-8">
 <meta name="viewport"
 content="width=device-width, initial-scale=1">
-<title>GEPT Speaking Examiner V2.0</title>
+<title>GEPT Speaking Examiner V2.1</title>
 
 <style>
-* { box-sizing:border-box; }
-
-body {
+*{box-sizing:border-box}
+body{
   margin:0;
   background:#edf3fa;
   color:#24364b;
   font-family:Arial,"Microsoft JhengHei",sans-serif;
   line-height:1.7;
 }
-
-main {
+main{
   max-width:640px;
-  margin:20px auto;
+  margin:18px auto;
   padding:24px;
   background:white;
   border-radius:20px;
   box-shadow:0 4px 24px #00000012;
 }
-
-h1,h2,h3 { color:#285f99; }
-h1 { font-size:26px; }
-
-.center { text-align:center; }
-.hidden { display:none !important; }
-.small { font-size:13px;color:#64748b; }
-
-.instructions {
+h1,h2,h3{color:#285f99}
+h1{font-size:26px}
+.center{text-align:center}
+.hidden{display:none!important}
+.small{font-size:13px;color:#64748b}
+.instructions{
+  padding:18px;
   background:#f0f6fc;
   border-radius:12px;
-  padding:18px;
 }
-
-label {
+label{
   display:block;
   margin-top:14px;
 }
-
-input {
+input{
   width:100%;
-  font-size:16px;
   padding:12px;
+  font-size:16px;
   border:1px solid #b9c8da;
   border-radius:9px;
 }
-
-button {
+button{
   width:100%;
   margin-top:12px;
   padding:14px;
@@ -65,91 +57,61 @@ button {
   cursor:pointer;
   touch-action:manipulation;
 }
-
-button:disabled { opacity:.4; }
-.secondary { background:#64748b; }
-.danger { background:#ad3940; }
-.green { background:#25835c; }
-
-.timer {
-  font-size:76px;
-  font-weight:bold;
-  line-height:1.4;
-  color:#285f99;
-  font-variant-numeric:tabular-nums;
-}
-
-.symbol { font-size:58px; }
-
-.progress {
-  height:9px;
-  background:#e3eaf3;
-  overflow:hidden;
-  border-radius:10px;
-}
-
-#progressBar {
-  height:100%;
-  width:0%;
-  background:#397bb8;
-  transition:width .3s;
-}
-
-.meter {
-  height:18px;
-  background:#e3eaf3;
-  border-radius:10px;
-  overflow:hidden;
-  margin:16px 0;
-}
-
-#volumeBar {
-  height:100%;
-  width:0%;
-  background:#27a46c;
-  transition:width .08s;
-}
-
-.notice {
+button:disabled{opacity:.4}
+.green{background:#25835c}
+.secondary{background:#64748b}
+.danger{background:#ad3940}
+.notice{
   padding:12px;
   margin:12px 0;
   border-radius:9px;
   background:#fff3db;
   color:#875b10;
 }
-
-.success { color:#218458; }
-.error { color:#ad3940; }
-
-#status {
-  min-height:58px;
+.error{color:#ad3940}
+.success{color:#218458}
+.symbol{font-size:58px}
+.timer{
+  font-size:76px;
+  font-weight:bold;
+  color:#285f99;
+  line-height:1.4;
+  font-variant-numeric:tabular-nums;
 }
-
-.savedItem {
+.progress,.meter{
+  height:12px;
+  background:#e3eaf3;
+  overflow:hidden;
+  border-radius:10px;
+}
+#progressBar{
+  width:0%;
+  height:100%;
+  background:#397bb8;
+}
+#volumeBar{
+  height:100%;
+  width:0%;
+  background:#27a46c;
+}
+.meter{margin:15px 0;height:18px}
+#status{min-height:55px}
+.savedItem{
   display:flex;
   justify-content:space-between;
-  padding:8px;
+  padding:9px;
   border-bottom:1px solid #edf1f5;
   font-size:14px;
 }
-
-.reportItem {
+.reportItem{
   border:1px solid #dce5ef;
   padding:16px;
   border-radius:12px;
   margin:15px 0;
 }
-
-audio {
-  width:100%;
-  margin:12px 0;
-}
-
-@media(max-width:600px) {
-  main {
-    margin:8px;
-    padding:18px;
-  }
+audio{width:100%;margin:12px 0}
+@media(max-width:600px){
+  main{margin:8px;padding:18px}
 }
 </style>
 </head>
@@ -157,79 +119,81 @@ audio {
 <body>
 <main>
 
-<!-- 首頁 -->
 <section id="home">
 
 <div class="center">
   <div class="symbol">🎧</div>
   <div class="small">
-    GEPT INTERMEDIATE SPEAKING V2.0
+    GEPT SPEAKING EXAMINER V2.1
   </div>
   <h1>全民英檢中級口說考官</h1>
   <p>Listen · Think · Speak · Improve</p>
+  <p class="small">
+    Safari & Chrome Compatibility Edition
+  </p>
 </div>
 
 <div id="browserWarning"
 class="notice hidden"></div>
 
 <div class="instructions">
-
 <h2>Test Instructions 測驗說明</h2>
 
 <p><b>1. Ten Questions</b><br>
-每次測驗共有10道隨機英文口說題目。</p>
+每次測驗包含10道隨機英文口說題目。</p>
 
 <p><b>2. Listen Carefully</b><br>
-題目會自動以英文朗讀。
-測驗過程中不顯示英文題目文字。</p>
+考官將以英文朗讀題目。
+測驗過程中不顯示英文題目。</p>
 
 <p><b>3. Speak in English</b><br>
-必須使用麥克風，以英文口頭回答。
-不接受打字作答。</p>
+必須使用麥克風，以英文口頭作答。
+不接受打字回答。</p>
 
 <p><b>4. Watch the Time</b><br>
 第1–5題：每題15秒。<br>
-第6–10題：每題30秒。<br>
-題目朗讀完畢後才開始計時。</p>
+第6–10題：每題30秒。</p>
 
-<p><b>5. Finish Your Answer</b><br>
-回答完畢後按 Finish Answer。
-時間到會自動結束該題。</p>
+<p><b>5. Recording</b><br>
+題目朗讀結束後，系統會啟動錄音。
+若無法自動啟動，請按開始錄音。</p>
 
-<p><b>6. Finish Early</b><br>
-你可以隨時提前結束測驗，
-系統會保留已完成的錄音。</p>
+<p><b>6. Finish Your Answer</b><br>
+回答完畢可按 Finish Answer。
+時間到也會自動結束。</p>
 
-<p><b>7. Review Your Performance</b><br>
-測驗結束後可以重聽自己的答案、
-下載錄音及查看基本作答回饋。
-本版本尚未提供 AI 語言評分。</p>
+<p><b>7. Finish Early</b><br>
+可以提前結束測驗，
+系統仍會保留已完成的錄音並提供基本回饋。</p>
 
+<p><b>8. Review</b><br>
+結束後可重聽及下載錄音。
+本版本尚未串接AI語言評分。</p>
 </div>
 
 <label>Class 班級</label>
-<input id="className"
-placeholder="例如：201">
+<input id="className" placeholder="例如：201">
 
 <label>Student Number 座號</label>
 <input id="studentNumber"
 type="number" min="1" max="99"
 placeholder="例如：15">
 
-<label>Student Name 學生姓名或代碼</label>
+<label>Student Name 姓名或學生代碼</label>
 <input id="studentName"
 placeholder="建議使用學生代碼">
 
 <div class="notice">
-本網站會在你的裝置上保存口說錄音。
-目前不會將錄音或學生資料上傳到教師資料庫。
-請勿使用他人的資料。
-使用共用裝置時，完成下載後請清除本機紀錄。
+本版本的錄音儲存在目前裝置，
+不會上傳至教師資料庫。
+使用共用裝置時，完成下載後請清除錄音。
+請使用 Safari 或 Chrome，
+不要透過 LINE 內建瀏覽器開啟。
 </div>
 
 <label>
-<input id="agree"
-type="checkbox" style="width:auto">
+<input id="agree" type="checkbox"
+style="width:auto">
 我已閱讀說明，了解錄音用途，
 並準備好耳機及麥克風。
 </label>
@@ -238,32 +202,30 @@ type="checkbox" style="width:auto">
 Start Speaking Test
 </button>
 
-<button id="recover"
-class="secondary">
+<button id="recover" class="secondary">
 查看先前的本機錄音
 </button>
 
-<button id="clearLocal"
-class="danger">
+<button id="clearLocal" class="danger">
 清除本機測驗紀錄
 </button>
 
 <p id="homeError" class="error"></p>
-
 </section>
 
-<!-- 麥克風測試 -->
 <section id="micTest" class="hidden center">
 
 <div class="symbol">🎙️</div>
 <h2>Microphone Check</h2>
 
-<p>請按下試錄按鈕，並說出：</p>
+<p>請試錄以下英文句子：</p>
 
-<h3>Hello, I am ready for the speaking test.</h3>
+<h3>
+Hello, I am ready for the speaking test.
+</h3>
 
-<p id="micTestStatus">
-請先進行5秒錄音測試。
+<p id="testStatus">
+請按開始試錄。
 </p>
 
 <button id="testRecord">
@@ -278,52 +240,50 @@ class="green" disabled>
 我已重聽錄音，聲音正常
 </button>
 
-<button id="cancelTest"
-class="secondary">
+<button id="cancelTest" class="secondary">
 返回首頁
 </button>
 
 </section>
 
-<!-- 正式測驗 -->
 <section id="exam" class="hidden center">
 
-<div class="small">GEPT SPEAKING TEST</div>
+<div class="small">
+GEPT SPEAKING TEST
+</div>
 
-<h2 id="questionNumber">
-Question 1 / 10
-</h2>
+<h2 id="questionNumber"></h2>
 
 <div class="progress">
   <div id="progressBar"></div>
 </div>
 
 <div id="symbol" class="symbol">🎧</div>
-
 <h2 id="phase">Listen carefully.</h2>
 
 <div id="timer" class="timer">00:15</div>
-
 <p id="status"></p>
 
 <div id="meterBox" class="hidden">
-  <div class="small">
-    Microphone Level 即時麥克風音量
-  </div>
-  <div class="meter">
-    <div id="volumeBar"></div>
-  </div>
-  <p id="voiceStatus" class="small"></p>
+
+<div class="small">
+Microphone Level 即時收音
 </div>
 
-<button id="playRetry"
-class="hidden">
-播放英文題目
+<div class="meter">
+  <div id="volumeBar"></div>
+</div>
+
+<p id="voiceStatus" class="small"></p>
+</div>
+
+<button id="playRetry" class="hidden">
+重新播放英文題目
 </button>
 
-<button id="recordRetry"
-class="hidden">
-重新啟動錄音
+<button id="startRecording"
+class="hidden green">
+Start Recording 開始錄音
 </button>
 
 <button id="finishAnswer"
@@ -331,18 +291,15 @@ class="green" disabled>
 Finish Answer 結束本題
 </button>
 
-<button id="finishEarly"
-class="danger">
+<button id="finishEarly" class="danger">
 Finish Test Early 提前結束測驗
 </button>
 
-<h3>Recording Status 錄音保存狀態</h3>
-
+<h3>Recording Status</h3>
 <div id="savedList"></div>
 
 </section>
 
-<!-- 結果頁 -->
 <section id="result" class="hidden">
 
 <h2>Speaking Test Report</h2>
@@ -353,10 +310,10 @@ Finish Test Early 提前結束測驗
 <div id="report"></div>
 
 <div class="notice">
-本版本的回饋以錄音時間及收音狀態為依據，
-不是英文能力評分。
-發音、文法、字彙及72分通過判定，
-須待 AI 評分服務完成串接後提供。
+目前回饋僅依錄音時間及收音狀態產生，
+不是正式英文能力評分。
+AI文法、字彙、發音及72分通過判定
+尚未串接。
 </div>
 
 <button onclick="location.reload()">
@@ -364,14 +321,13 @@ Finish Test Early 提前結束測驗
 </button>
 
 </section>
-
 </main>
 
 <script>
 
-// ==============================
+// =========================
 // 100道英文題庫
-// ==============================
+// =========================
 
 const bank = [
 [
@@ -496,283 +452,513 @@ const bank = [
 ]
 ];
 
+// =========================
+// 基礎設定
+// =========================
+
 const $ = id => document.getElementById(id);
-
-const show = id =>
-  $(id).classList.remove("hidden");
-
-const hide = id =>
-  $(id).classList.add("hidden");
+const show = id => $(id).classList.remove("hidden");
+const hide = id => $(id).classList.add("hidden");
+const wait = ms => new Promise(r=>setTimeout(r,ms));
 
 let stream = null;
-let audioContext = null;
+let context = null;
 let analyser = null;
-let meterInterval = null;
-let timerInterval = null;
-let recorder = null;
+let meterClock = null;
+let timerClock = null;
+let activeRecorder = null;
+let utterance = null;
 
 let student = {};
 let questions = [];
 let records = [];
-let current = 0;
 let sessionId = "";
+let current = 0;
+let token = 0;
 let phase = "idle";
-let audioToken = 0;
-let startedAt = 0;
-let peakVolume = 0;
-let loudFrames = 0;
 let busy = false;
-let storageFailed = false;
+let startedAt = 0;
+let peak = 0;
+let signalFrames = 0;
+let totalFrames = 0;
+let mutedFrames = 0;
+let meterAvailable = false;
+let testURL = "";
 
-// ==============================
-// 本機錄音資料庫
-// ==============================
+function status(text){
+  $("status").textContent = text;
+}
 
-function openDB() {
-  return new Promise((resolve,reject) => {
-    const request =
-      indexedDB.open("GEPTAudioV2",1);
+function audioMode(type){
+  try{
+    if(navigator.audioSession){
+      navigator.audioSession.type = type;
+    }
+  }catch(e){}
+}
 
-    request.onupgradeneeded = () => {
-      const db = request.result;
+// =========================
+// 瀏覽器檢查
+// =========================
 
-      if (!db.objectStoreNames.contains("answers")) {
+const inApp =
+ /Line\/|FBAN|FBAV|Instagram/i
+ .test(navigator.userAgent);
+
+const supported =
+ window.isSecureContext &&
+ !!window.MediaRecorder &&
+ !!window.speechSynthesis &&
+ !!navigator.mediaDevices?.getUserMedia;
+
+if(inApp || !supported){
+  show("browserWarning");
+  $("browserWarning").textContent =
+  "請使用獨立的 Safari 或 Chrome 瀏覽器。" +
+  "目前瀏覽器可能無法正常錄音。";
+  $("prepare").disabled = true;
+}
+
+// =========================
+// 本機錄音保存
+// =========================
+
+function openDB(){
+  return new Promise((resolve,reject)=>{
+    const req = indexedDB.open("GEPTAudioV2",1);
+
+    req.onupgradeneeded = ()=>{
+      const db = req.result;
+      if(!db.objectStoreNames.contains("answers")){
         db.createObjectStore("answers",
           {keyPath:"id"});
       }
     };
 
-    request.onsuccess = () =>
-      resolve(request.result);
-
-    request.onerror = () =>
-      reject(request.error);
+    req.onsuccess = ()=>resolve(req.result);
+    req.onerror = ()=>reject(req.error);
+    req.onblocked = ()=>reject(
+      new Error("Database blocked")
+    );
   });
 }
 
-async function saveLocal(record) {
+async function saveLocal(record){
   const db = await openDB();
 
-  return new Promise((resolve,reject) => {
-    const tx =
-      db.transaction("answers","readwrite");
+  return new Promise((resolve,reject)=>{
+    const tx = db.transaction(
+      "answers","readwrite"
+    );
 
     tx.objectStore("answers").put(record);
 
-    tx.oncomplete = () => {
+    tx.oncomplete = ()=>{
       db.close();
       resolve();
     };
 
-    tx.onerror = () => {
-      db.close();
-      reject(tx.error);
-    };
-
-    tx.onabort = () => {
+    tx.onerror = tx.onabort = ()=>{
       db.close();
       reject(tx.error);
     };
   });
 }
 
-async function getLocal() {
+async function loadLocal(){
   const db = await openDB();
 
-  return new Promise((resolve,reject) => {
-    const tx =
-      db.transaction("answers","readonly");
+  return new Promise((resolve,reject)=>{
+    const tx = db.transaction(
+      "answers","readonly"
+    );
 
-    const request =
-      tx.objectStore("answers").getAll();
+    const req = tx.objectStore("answers")
+      .getAll();
 
-    request.onsuccess = () =>
-      resolve(request.result);
-
-    request.onerror = () =>
-      reject(request.error);
-
-    tx.oncomplete = () => db.close();
+    req.onsuccess = ()=>resolve(req.result);
+    req.onerror = ()=>reject(req.error);
+    tx.oncomplete = ()=>db.close();
   });
 }
 
-$("clearLocal").onclick = async () => {
-  if (!confirm(
-    "確定刪除這個裝置上的所有測驗錄音？"
+$("clearLocal").onclick = async ()=>{
+  if(!confirm(
+    "確定清除本機所有口說錄音？"
   )) return;
 
-  try {
+  try{
     const db = await openDB();
-    const tx =
-      db.transaction("answers","readwrite");
+    const tx = db.transaction(
+      "answers","readwrite"
+    );
 
     tx.objectStore("answers").clear();
 
-    tx.oncomplete = () => {
+    tx.oncomplete = ()=>{
       db.close();
-      alert("本機錄音已清除。");
+      alert("錄音已清除。");
     };
 
-    tx.onerror = () => {
+    tx.onerror = ()=>{
       db.close();
-      alert("清除失敗，請稍後重試。");
+      alert("清除失敗。");
     };
 
-  } catch(e) {
-    alert("無法清除本機資料。");
+  }catch(e){
+    alert("無法清除錄音。");
   }
 };
 
-$("recover").onclick = async () => {
-  try {
-    const all = await getLocal();
+$("recover").onclick = async ()=>{
+  try{
+    const all = await loadLocal();
 
-    if (!all.length) {
-      alert("目前沒有本機錄音。");
+    if(!all.length){
+      alert("沒有本機錄音。");
       return;
     }
 
-    records = all.sort((a,b) =>
-      a.createdAt - b.createdAt);
+    // 只恢復最近一次測驗
+    all.sort((a,b)=>b.createdAt-a.createdAt);
+    const latest = all[0].sessionId;
+
+    records = all.filter(
+      r=>r.sessionId===latest
+    ).sort((a,b)=>a.number-b.number);
 
     hide("home");
     renderResult(true);
 
-  } catch(e) {
+  }catch(e){
     alert("無法讀取本機錄音。");
   }
 };
 
-// ==============================
-// 瀏覽器與設備檢查
-// ==============================
+// =========================
+// 完全釋放錄音裝置
+// =========================
 
-const inApp =
-  /Line\/|FBAN|FBAV|Instagram/i
-    .test(navigator.userAgent);
+async function releaseMic(){
 
-const compatible =
-  window.isSecureContext &&
-  !!window.MediaRecorder &&
-  !!window.speechSynthesis &&
-  !!navigator.mediaDevices?.getUserMedia;
+  clearInterval(meterClock);
 
-if (inApp || !compatible) {
+  if(stream){
+    stream.getTracks().forEach(track=>{
+      track.stop();
+    });
+  }
 
-  show("browserWarning");
+  stream = null;
+  analyser = null;
 
-  $("browserWarning").textContent =
-    "目前的瀏覽器可能不支援完整錄音功能。" +
-    "請使用 iPhone/iPad 的 Safari，" +
-    "或 Android 的 Chrome。" +
-    "請勿直接使用 LINE 內建瀏覽器。";
+  const oldContext = context;
+  context = null;
 
-  $("prepare").disabled = true;
+  if(oldContext &&
+     oldContext.state !== "closed"){
+
+    try{
+      await Promise.race([
+        oldContext.close(),
+        wait(800)
+      ]);
+    }catch(e){}
+  }
+
+  audioMode("auto");
 }
 
-function recordingOptions() {
+// =========================
+// 每次建立全新麥克風串流
+// =========================
 
-  const types = [
+async function acquireMic(myToken){
+
+  await releaseMic();
+
+  if(myToken !== token){
+    throw new Error("Cancelled");
+  }
+
+  audioMode("play-and-record");
+
+  let abandoned = false;
+  let timeoutId;
+
+  const pending =
+    navigator.mediaDevices.getUserMedia({
+      audio:true,
+      video:false
+    });
+
+  pending.then(s=>{
+    if(abandoned || myToken!==token){
+      s.getTracks().forEach(t=>t.stop());
+    }
+  }).catch(()=>{});
+
+  let fresh;
+
+  try{
+    fresh = await Promise.race([
+      pending,
+      new Promise((_,reject)=>{
+        timeoutId = setTimeout(()=>{
+          abandoned = true;
+          reject(new Error("Mic timeout"));
+        },12000);
+      })
+    ]);
+  }finally{
+    clearTimeout(timeoutId);
+  }
+
+  if(myToken !== token){
+    fresh.getTracks().forEach(t=>t.stop());
+    throw new Error("Cancelled");
+  }
+
+  const track = fresh.getAudioTracks()[0];
+
+  if(!track || track.readyState!=="live"){
+    fresh.getTracks().forEach(t=>t.stop());
+    throw new Error("No active audio track");
+  }
+
+  stream = fresh;
+
+  return track;
+}
+
+// =========================
+// 音量分析
+// =========================
+
+async function setupMeter(myToken){
+
+  meterAvailable = false;
+
+  const AC = window.AudioContext ||
+             window.webkitAudioContext;
+
+  if(!AC || !stream) return;
+
+  try{
+    const ctx = new AC();
+    context = ctx;
+
+    await Promise.race([
+      ctx.resume(),
+      wait(900)
+    ]);
+
+    if(myToken!==token || !stream) return;
+
+    if(ctx.state!=="running") return;
+
+    analyser = ctx.createAnalyser();
+    analyser.fftSize = 1024;
+
+    const source =
+      ctx.createMediaStreamSource(stream);
+
+    source.connect(analyser);
+
+    meterAvailable = true;
+
+  }catch(e){
+    analyser = null;
+    meterAvailable = false;
+  }
+}
+
+function startMeter(){
+
+  clearInterval(meterClock);
+
+  peak = 0;
+  signalFrames = 0;
+  totalFrames = 0;
+  mutedFrames = 0;
+
+  if(!meterAvailable || !analyser){
+    $("voiceStatus").textContent =
+      "無法顯示音量，請於結束後重聽錄音確認。";
+    return;
+  }
+
+  const data = new Float32Array(
+    analyser.fftSize
+  );
+
+  meterClock = setInterval(()=>{
+
+    if(phase!=="answering" ||
+       !analyser || !stream) return;
+
+    const track = stream.getAudioTracks()[0];
+
+    totalFrames++;
+
+    if(!track || track.muted ||
+       track.readyState!=="live"){
+      mutedFrames++;
+    }
+
+    analyser.getFloatTimeDomainData(data);
+
+    let sum = 0;
+
+    for(let i=0;i<data.length;i++){
+      sum += data[i]*data[i];
+    }
+
+    const rms = Math.sqrt(sum/data.length);
+
+    peak = Math.max(peak,rms);
+
+    if(rms>.004){
+      signalFrames++;
+    }
+
+    $("volumeBar").style.width =
+      Math.min(100,rms*850)+"%";
+
+    if(track?.muted){
+      $("voiceStatus").textContent =
+        "⚠ 麥克風串流目前被靜音";
+    }else if(signalFrames>0){
+      $("voiceStatus").textContent =
+        "✓ 已偵測到聲音，錄音進行中";
+    }else{
+      $("voiceStatus").textContent =
+        "請開口說英文，確認音量條有變動";
+    }
+
+  },100);
+}
+
+// =========================
+// 選擇相容錄音格式
+// =========================
+
+function getOptions(){
+
+  const formats = [
     "audio/mp4",
     "audio/webm;codecs=opus",
     "audio/webm",
     "audio/ogg;codecs=opus"
   ];
 
-  for (const type of types) {
-    if (MediaRecorder.isTypeSupported(type)) {
-      return {mimeType:type};
+  for(const mimeType of formats){
+    if(MediaRecorder.isTypeSupported(
+      mimeType
+    )){
+      return {mimeType};
     }
   }
 
   return {};
 }
 
-async function acquireMicrophone() {
+// =========================
+// 原始錄音
+// =========================
 
-  if (stream &&
-      stream.getAudioTracks()
-        .some(t => t.readyState === "live")) {
-    return;
+function createRecording(onStart){
+
+  const chunks = [];
+  let recordingError = null;
+
+  let rec;
+
+  try{
+    rec = new MediaRecorder(
+      stream,getOptions()
+    );
+  }catch(e){
+    rec = new MediaRecorder(stream);
   }
 
-  stream =
-    await navigator.mediaDevices.getUserMedia({
-      audio:{
-        echoCancellation:true,
-        noiseSuppression:true,
-        autoGainControl:true
-      },
-      video:false
-    });
+  const finished = new Promise(resolve=>{
 
-  const AC =
-    window.AudioContext ||
-    window.webkitAudioContext;
-
-  if (AC) {
-    try {
-      if (audioContext) {
-        await audioContext.close();
+    rec.ondataavailable = e=>{
+      if(e.data && e.data.size>0){
+        chunks.push(e.data);
       }
+    };
 
-      audioContext = new AC();
+    rec.onerror = e=>{
+      recordingError =
+        e.error || new Error("Recorder error");
 
-      await audioContext.resume();
+      resolve({
+        blob:new Blob([]),
+        error:recordingError
+      });
+    };
 
-      analyser =
-        audioContext.createAnalyser();
+    rec.onstop = ()=>{
+      resolve({
+        blob:new Blob(chunks,{
+          type:rec.mimeType ||
+               chunks[0]?.type ||
+               "application/octet-stream"
+        }),
+        error:recordingError
+      });
+    };
+  });
 
-      analyser.fftSize = 1024;
+  rec.onstart = onStart;
+  rec.start();
 
-      const source =
-        audioContext.createMediaStreamSource(stream);
+  return {rec,finished};
+}
 
-      source.connect(analyser);
+async function stopRecording(item){
 
-    } catch(e) {
-      analyser = null;
+  if(!item){
+    return {
+      blob:new Blob([]),
+      error:new Error("Recorder missing")
+    };
+  }
+
+  try{
+    if(item.rec.state!=="inactive"){
+      item.rec.stop();
     }
+  }catch(e){
+    return {blob:new Blob([]),error:e};
   }
+
+  return Promise.race([
+    item.finished,
+    wait(8000).then(()=>({
+      blob:new Blob([]),
+      error:new Error("Stop timeout")
+    }))
+  ]);
 }
 
-function releaseMicrophone() {
+// =========================
+// 首頁及試錄
+// =========================
 
-  clearInterval(meterInterval);
+$("prepare").onclick = ()=>{
 
-  if (stream) {
-    stream.getTracks().forEach(t => t.stop());
-  }
-
-  stream = null;
-
-  if (audioContext &&
-      audioContext.state !== "closed") {
-    audioContext.close().catch(() => {});
-  }
-
-  audioContext = null;
-  analyser = null;
-}
-
-// ==============================
-// 首頁操作
-// ==============================
-
-$("prepare").onclick = async () => {
-
-  if (!$("className").value.trim() ||
-      !$("studentNumber").value ||
-      !$("studentName").value.trim() ||
-      !$("agree").checked) {
+  if(!$("className").value.trim() ||
+     !$("studentNumber").value ||
+     !$("studentName").value.trim() ||
+     !$("agree").checked){
 
     $("homeError").textContent =
       "請填寫資料並確認測驗說明。";
-
     return;
   }
-
-  $("prepare").disabled = true;
 
   student = {
     className:$("className").value.trim(),
@@ -780,234 +966,170 @@ $("prepare").onclick = async () => {
     name:$("studentName").value.trim()
   };
 
-  try {
-    // 由使用者點擊啟動語音功能
-    const u =
-      new SpeechSynthesisUtterance(
-        "Welcome to the speaking test."
-      );
-
-    u.lang = "en-US";
-    speechSynthesis.speak(u);
-
-    await acquireMicrophone();
-
-    hide("home");
-    show("micTest");
-
-  } catch(e) {
-    $("homeError").textContent =
-      "無法開啟麥克風，請檢查權限。";
-
-    $("prepare").disabled = false;
-    releaseMicrophone();
-  }
+  hide("home");
+  show("micTest");
 };
 
-// ==============================
-// 通用錄音功能
-// ==============================
-
-function beginRecording(onStart) {
-
-  const chunks = [];
-
-  const rec =
-    new MediaRecorder(stream,recordingOptions());
-
-  let recordingError = null;
-
-  const finished = new Promise(resolve => {
-
-    rec.ondataavailable = event => {
-      if (event.data && event.data.size > 0) {
-        chunks.push(event.data);
-      }
-    };
-
-    rec.onerror = event => {
-      recordingError =
-        event.error || new Error("Recording failed");
-
-      resolve({
-        blob:new Blob([]),
-        error:recordingError
-      });
-    };
-
-    rec.onstop = () => {
-
-      const type =
-        rec.mimeType ||
-        chunks[0]?.type ||
-        "application/octet-stream";
-
-      resolve({
-        blob:new Blob(chunks,{type}),
-        error:recordingError
-      });
-    };
-  });
-
-  rec.onstart = onStart;
-
-  rec.start();
-
-  return {rec,finished};
-}
-
-async function stopRecording(item) {
-
-  if (!item) {
-    return {
-      blob:new Blob([]),
-      error:new Error("No recorder")
-    };
-  }
-
-  try {
-    if (item.rec.state !== "inactive") {
-      item.rec.stop();
-    }
-  } catch(e) {
-    return {blob:new Blob([]),error:e};
-  }
-
-  return Promise.race([
-    item.finished,
-
-    new Promise(resolve =>
-      setTimeout(() => resolve({
-        blob:new Blob([]),
-        error:new Error("Recording timeout")
-      }),8000)
-    )
-  ]);
-}
-
-// ==============================
-// 測驗前試錄
-// ==============================
-
-$("testRecord").onclick = async () => {
+$("testRecord").onclick = async ()=>{
 
   $("testRecord").disabled = true;
   $("confirmMic").disabled = true;
   $("cancelTest").disabled = true;
 
+  $("testAudio").pause();
+
+  if(testURL){
+    URL.revokeObjectURL(testURL);
+    testURL = "";
+  }
+
+  $("testAudio").removeAttribute("src");
   hide("testAudio");
 
-  try {
+  const myToken = ++token;
+  let item = null;
 
-    speechSynthesis.cancel();
+  try{
+    $("testStatus").textContent =
+      "正在啟動麥克風...";
 
-    await acquireMicrophone();
+    await acquireMic(myToken);
 
-    $("micTestStatus").textContent =
-      "Recording... 請現在開口說英文。";
+    let started;
 
-    const test = beginRecording(() => {});
+    const ready = new Promise(resolve=>{
+      started = resolve;
+    });
 
-    await new Promise(resolve =>
-      setTimeout(resolve,5000)
-    );
+    item = createRecording(started);
 
-    const result = await stopRecording(test);
+    await Promise.race([
+      ready,
+      wait(4000).then(()=>{
+        throw new Error("Start timeout");
+      })
+    ]);
 
-    if (result.error || result.blob.size < 100) {
-      throw new Error("試錄失敗");
+    $("testStatus").textContent =
+      "Recording... 請開口說英文";
+
+    await wait(5000);
+
+    const result = await stopRecording(item);
+    item = null;
+
+    // 先關閉麥克風才允許播放
+    await releaseMic();
+
+    if(result.error ||
+       result.blob.size<100){
+      throw new Error("Empty recording");
     }
 
-    $("testAudio").src =
+    testURL =
       URL.createObjectURL(result.blob);
+
+    $("testAudio").src = testURL;
 
     show("testAudio");
 
-    $("micTestStatus").textContent =
-      "請按播放，確認聽得到自己的英文聲音。";
+    $("testStatus").textContent =
+      "請播放錄音，確認聽得到自己的英文聲音。";
 
     $("confirmMic").disabled = false;
 
-  } catch(e) {
-    $("micTestStatus").textContent =
-      "試錄失敗，請重新測試麥克風。";
+  }catch(e){
+
+    if(item) await stopRecording(item);
+
+    await releaseMic();
+
+    $("testStatus").textContent =
+      "試錄失敗："+e.message+
+      "。請檢查麥克風權限後重試。";
   }
 
   $("testRecord").disabled = false;
   $("cancelTest").disabled = false;
 };
 
-$("cancelTest").onclick = () => {
-  speechSynthesis.cancel();
-  releaseMicrophone();
-  location.reload();
-};
+$("cancelTest").onclick = ()=>location.reload();
 
-$("confirmMic").onclick = () => {
+$("confirmMic").onclick = ()=>{
 
   $("testAudio").pause();
+  $("testAudio").removeAttribute("src");
+  $("testAudio").load();
 
-  const oldURL = $("testAudio").src;
-
-  if (oldURL.startsWith("blob:")) {
-    URL.revokeObjectURL(oldURL);
+  if(testURL){
+    URL.revokeObjectURL(testURL);
+    testURL = "";
   }
 
-  questions = bank.map(group =>
-    group[Math.floor(Math.random()*group.length)]
+  questions = bank.map(group=>
+    group[Math.floor(
+      Math.random()*group.length
+    )]
   );
 
   records = [];
   current = 0;
+
   sessionId = crypto.randomUUID ?
     crypto.randomUUID() :
-    String(Date.now()) + Math.random();
+    String(Date.now())+Math.random();
 
   hide("micTest");
   show("exam");
 
+  // 保持由使用者點擊觸發第一題朗讀
   showQuestion();
 };
 
-// ==============================
-// 朗讀題目
-// ==============================
+// =========================
+// 題目及朗讀
+// =========================
 
-function showQuestion() {
+function showQuestion(){
 
-  phase = "listening";
   busy = false;
+  phase = "listening";
 
   $("questionNumber").textContent =
-    "Question " + (current+1) + " / 10";
+    "Question "+(current+1)+" / 10";
 
   $("progressBar").style.width =
-    current*10 + "%";
+    current*10+"%";
 
   $("timer").textContent =
-    current < 5 ? "00:15" : "00:30";
+    current<5?"00:15":"00:30";
 
   $("symbol").textContent = "🎧";
-
   $("phase").textContent =
     "Listen carefully.";
 
   $("finishAnswer").disabled = true;
 
   hide("meterBox");
-  hide("recordRetry");
   hide("playRetry");
+  hide("startRecording");
 
   playQuestion();
 }
 
-function playQuestion() {
+function playQuestion(){
 
-  if (phase !== "listening") return;
+  if(phase!=="listening") return;
 
-  const token = ++audioToken;
-  let speakingStarted = false;
+  // 朗讀時絕對不保留麥克風串流
+  if(stream){
+    stream.getTracks().forEach(t=>t.stop());
+    stream = null;
+  }
 
+  const myToken = ++token;
+
+  audioMode("playback");
   speechSynthesis.cancel();
 
   const numbers = [
@@ -1015,103 +1137,129 @@ function playQuestion() {
     "six","seven","eight","nine","ten"
   ];
 
-  const u =
-    new SpeechSynthesisUtterance(
-      "Number " + numbers[current] + ". " +
-      questions[current]
-    );
+  utterance = new SpeechSynthesisUtterance(
+    "Number "+numbers[current]+". "+
+    questions[current]
+  );
 
-  u.lang = "en-US";
-  u.rate = .9;
+  utterance.lang = "en-US";
+  utterance.rate = .9;
 
-  $("status").textContent =
-    "請仔細聆聽英文題目。";
+  let started = false;
 
+  status("請仔細聆聽英文題目。");
   hide("playRetry");
 
-  const failed = () => {
-    if (token !== audioToken ||
-        phase !== "listening") return;
+  const failed = ()=>{
 
-    $("status").textContent =
-      "語音播放未完成，請按下播放題目。";
+    if(myToken!==token ||
+       phase!=="listening") return;
 
+    status("未能正常朗讀，請按播放題目。");
     show("playRetry");
   };
 
-  u.onstart = () => {
-    speakingStarted = true;
+  utterance.onstart = ()=>{
+    started = true;
+    hide("playRetry");
+    status("Listening to the question...");
   };
 
-  u.onend = () => {
-    if (token !== audioToken ||
-        phase !== "listening") return;
+  utterance.onerror = failed;
+
+  utterance.onend = async ()=>{
+
+    if(myToken!==token ||
+       phase!=="listening") return;
+
+    phase = "ready";
 
     hide("playRetry");
+
+    $("phase").textContent =
+      "Get ready to speak.";
+
+    status("正在切換至錄音模式...");
+
+    // 等待 Safari 完成語音播放的音訊切換
+    audioMode("auto");
+
+    await wait(1000);
+
+    if(myToken!==token ||
+       phase!=="ready") return;
+
     startAnswer();
   };
 
-  u.onerror = failed;
+  speechSynthesis.speak(utterance);
 
-  speechSynthesis.speak(u);
+  setTimeout(()=>{
+    if(!started) failed();
+  },4000);
 
-  setTimeout(() => {
-    if (!speakingStarted) failed();
-  },3500);
+  setTimeout(()=>{
+    if(myToken===token &&
+       phase==="listening"){
 
-  setTimeout(() => {
-    if (token === audioToken &&
-        phase === "listening") {
+      ++token;
       speechSynthesis.cancel();
-      failed();
+      status("播放逾時，請重新播放題目。");
+      show("playRetry");
     }
   },45000);
 }
 
 $("playRetry").onclick = playQuestion;
 
-// ==============================
-// 開始正式錄音
-// ==============================
+// =========================
+// 啟動單題錄音
+// =========================
 
-async function startAnswer() {
+async function startAnswer(){
 
-  if (busy ||
-      phase === "done" ||
-      phase === "answering") return;
+  if(busy ||
+     !["ready","error"].includes(phase)){
+    return;
+  }
+
+  const myToken = ++token;
 
   phase = "starting";
   busy = true;
 
-  hide("recordRetry");
+  hide("startRecording");
   hide("playRetry");
 
-  $("status").textContent =
-    "正在啟動錄音…";
+  status("正在重新啟動麥克風...");
 
-  $("phase").textContent =
-    "Get ready to speak.";
+  let item = null;
 
-  try {
+  try{
 
-    speechSynthesis.cancel();
+    const track = await acquireMic(myToken);
 
-    await acquireMicrophone();
+    if(myToken!==token) return;
 
-    if (phase !== "starting") {
-      busy = false;
-      return;
+    // 確認音訊串流已脫離靜音
+    for(let i=0;i<10 && track.muted;i++){
+      await wait(150);
     }
 
-    peakVolume = 0;
-    loudFrames = 0;
+    if(myToken!==token) return;
 
-    const token = audioToken;
+    if(track.muted){
+      throw new Error("Microphone is muted");
+    }
 
-    recorder = beginRecording(() => {
+    await setupMeter(myToken);
 
-      if (phase !== "starting" ||
-          token !== audioToken) return;
+    if(myToken!==token) return;
+
+    item = createRecording(()=>{
+
+      if(myToken!==token ||
+         phase!=="starting") return;
 
       phase = "answering";
       busy = false;
@@ -1119,215 +1267,196 @@ async function startAnswer() {
       startedAt = Date.now();
 
       $("symbol").textContent = "🎙️";
-
       $("phase").textContent =
         "Your turn to speak.";
 
-      $("status").textContent =
-        "● Recording your answer...";
+      status("● Recording your answer...");
 
       $("finishAnswer").disabled = false;
-
       show("meterBox");
+
+      $("volumeBar").style.width = "0%";
 
       startMeter();
       startTimer();
     });
 
-    const activeRecorder = recorder;
+    activeRecorder = item;
 
-    activeRecorder.finished.then(result => {
-      if (recorder === activeRecorder &&
-          (phase === "starting" ||
-           phase === "answering")) {
+    item.finished.then(()=>{
+
+      if(myToken===token &&
+         activeRecorder===item &&
+         ["starting","answering"]
+         .includes(phase)){
 
         recordingProblem(
-          "錄音意外中斷，請重新作答。"
+          "錄音意外中斷，請重新啟動錄音。"
         );
       }
     });
 
-    setTimeout(() => {
-      if (phase === "starting" &&
-          recorder === activeRecorder) {
+    setTimeout(()=>{
+
+      if(myToken===token &&
+         phase==="starting"){
+
         recordingProblem(
-          "錄音未成功啟動，請重新作答。"
+          "自動錄音未啟動，請手動按開始錄音。"
         );
       }
+
     },5000);
 
-  } catch(e) {
-    recordingProblem(
-      "無法啟動錄音，請檢查麥克風。"
+  }catch(e){
+
+    if(myToken!==token) return;
+
+    await recordingProblem(
+      "無法自動啟動錄音："+e.message+
+      "。請按開始錄音重試。"
     );
   }
 }
 
-function recordingProblem(message) {
+async function recordingProblem(message){
 
+  ++token;
   phase = "error";
+  busy = true;
+
+  clearInterval(timerClock);
+  clearInterval(meterClock);
+
+  const item = activeRecorder;
+  activeRecorder = null;
+
+  if(item){
+    await stopRecording(item);
+  }
+
+  await releaseMic();
+
+  if(phase==="done") return;
+
   busy = false;
 
-  clearInterval(timerInterval);
-  clearInterval(meterInterval);
-
-  if (recorder) {
-    try {
-      if (recorder.rec.state !== "inactive") {
-        recorder.rec.stop();
-      }
-    } catch(e) {}
-  }
-
-  recorder = null;
-
-  $("status").textContent = message;
   $("finishAnswer").disabled = true;
-
   hide("meterBox");
-  show("recordRetry");
+
+  $("phase").textContent =
+    "Microphone check";
+
+  status(message);
+  show("startRecording");
 }
 
-$("recordRetry").onclick = startAnswer;
+$("startRecording").onclick = startAnswer;
 
-// ==============================
-// 即時麥克風音量
-// ==============================
-
-function startMeter() {
-
-  clearInterval(meterInterval);
-
-  if (!analyser) {
-    $("voiceStatus").textContent =
-      "此裝置無法提供音量偵測，仍可錄音。";
-
-    return;
-  }
-
-  const data =
-    new Float32Array(analyser.fftSize);
-
-  meterInterval = setInterval(() => {
-
-    analyser.getFloatTimeDomainData(data);
-
-    let sum = 0;
-
-    for (let i=0;i<data.length;i++) {
-      sum += data[i]*data[i];
-    }
-
-    const rms =
-      Math.sqrt(sum/data.length);
-
-    peakVolume = Math.max(peakVolume,rms);
-
-    if (rms > .015) {
-      loudFrames++;
-    }
-
-    $("volumeBar").style.width =
-      Math.min(100,rms*600) + "%";
-
-    $("voiceStatus").textContent =
-      loudFrames > 0 ?
-      "已偵測到聲音，錄音進行中。" :
-      "尚未偵測到明顯聲音，請靠近麥克風。";
-
-  },100);
-}
-
-// ==============================
+// =========================
 // 自動倒數
-// ==============================
+// =========================
 
-function startTimer() {
+function startTimer(){
 
-  const limit = current < 5 ? 15 : 30;
+  const seconds = current<5?15:30;
+  const deadline = Date.now()+seconds*1000;
 
-  const deadline =
-    Date.now()+limit*1000;
+  clearInterval(timerClock);
 
-  clearInterval(timerInterval);
+  timerClock = setInterval(()=>{
 
-  timerInterval = setInterval(() => {
-
-    if (phase !== "answering") return;
+    if(phase!=="answering") return;
 
     const remaining = Math.max(
-      0,Math.ceil((deadline-Date.now())/1000)
+      0,
+      Math.ceil(
+        (deadline-Date.now())/1000
+      )
     );
 
     $("timer").textContent =
-      "00:" + String(remaining).padStart(2,"0");
+      "00:"+String(remaining).padStart(2,"0");
 
-    if (remaining <= 0) {
+    if(remaining<=0){
       finishCurrent(false);
     }
 
   },100);
 }
 
-// ==============================
-// 結束單題並保存錄音
-// ==============================
+// =========================
+// 完成錄音並檢查音檔
+// =========================
 
-async function finishCurrent(early) {
+async function finishCurrent(early){
 
-  if (busy || phase !== "answering") return;
+  if(busy || phase!=="answering") return;
 
   busy = true;
   phase = "saving";
 
-  clearInterval(timerInterval);
-  clearInterval(meterInterval);
+  clearInterval(timerClock);
+  clearInterval(meterClock);
 
   $("finishAnswer").disabled = true;
 
-  $("status").textContent =
-    "正在完成並保存錄音，請稍候。";
+  status("正在保存錄音...");
 
   const duration =
-    Math.round((Date.now()-startedAt)/100)/10;
+    Math.round(
+      (Date.now()-startedAt)/100
+    )/10;
 
-  const result =
-    await stopRecording(recorder);
+  const checked = meterAvailable &&
+                  totalFrames>0;
 
-  recorder = null;
+  const quiet = checked &&
+                signalFrames===0;
 
-  if (result.error || result.blob.size < 100) {
+  const wasMuted = checked &&
+                   mutedFrames>totalFrames/2;
 
-    recordingProblem(
-      "錄音檔未成功建立，請重新作答。"
+  const result = await stopRecording(
+    activeRecorder
+  );
+
+  activeRecorder = null;
+
+  // 必須先關閉錄音裝置
+  await releaseMic();
+
+  hide("meterBox");
+
+  if(result.error ||
+     result.blob.size<100){
+
+    await recordingProblem(
+      "未取得完整錄音檔，請重新作答。"
     );
 
-    if (early) {
-      if (confirm(
-        "本題錄音未成功保存。" +
-        "是否結束並保留先前完成的錄音？"
-      )) {
-        finishExam();
-      }
+    if(early){
+      finishExam();
     }
 
     return;
   }
 
-  const quiet =
-    !!analyser && peakVolume < .015;
-
-  if (quiet && !early) {
+  if((quiet || wasMuted) && !early){
 
     const retry = confirm(
-      "這題錄音音量偏低，可能沒有收到清楚聲音。" +
-      "按確定重新作答；取消則保留此錄音。"
+      "這一題未偵測到明顯聲音，" +
+      "可能是麥克風問題。" +
+      "\n按確定重新錄音。" +
+      "\n按取消保留目前錄音。"
     );
 
-    if (retry) {
-      recordingProblem(
-        "請確認麥克風後重新作答。"
+    if(retry){
+
+      await recordingProblem(
+        "請按開始錄音，重新回答同一題。"
       );
+
       return;
     }
   }
@@ -1339,31 +1468,38 @@ async function finishCurrent(early) {
     number:current+1,
     question:questions[current],
     duration,
-    peakVolume,
+    peakVolume:peak,
     quiet,
-    voiceChecked:!!analyser,
+    wasMuted,
+    voiceChecked:checked,
     blob:result.blob,
     mimeType:result.blob.type,
     createdAt:Date.now(),
-    partial:early
+    partial:early,
+    savedLocally:false
   };
 
   records.push(record);
 
-  try {
-
-    await saveLocal(record);
+  try{
 
     record.savedLocally = true;
 
-  } catch(e) {
+    await Promise.race([
+      saveLocal(record),
+      wait(5000).then(()=>{
+        throw new Error("Storage timeout");
+      })
+    ]);
+
+  }catch(e){
 
     record.savedLocally = false;
-    storageFailed = true;
 
     alert(
-      "本機儲存失敗，但錄音仍暫存在目前頁面。" +
-      "結束後請務必下載錄音，不要直接關閉網頁。"
+      "本機儲存未確認成功。" +
+      "目前錄音仍保留在此頁面，" +
+      "結束後請務必下載。"
     );
   }
 
@@ -1372,93 +1508,115 @@ async function finishCurrent(early) {
   current++;
   busy = false;
 
-  if (early || current >= 10) {
+  if(early || current>=10){
     finishExam();
-  } else {
+    return;
+  }
+
+  phase = "transition";
+
+  status("錄音完成，準備下一題。");
+
+  const myToken = token;
+
+  // 給 iOS 時間釋放錄音音訊環境
+  await wait(900);
+
+  if(myToken===token &&
+     phase==="transition"){
     showQuestion();
   }
 }
 
 $("finishAnswer").onclick =
-  () => finishCurrent(false);
+  ()=>finishCurrent(false);
 
-// ==============================
-// 提前結束整場測驗
-// ==============================
+// =========================
+// 提前結束
+// =========================
 
-$("finishEarly").onclick = () => {
+$("finishEarly").onclick = ()=>{
 
-  if (busy) return;
+  if(phase==="saving"){
+    alert("目前正在保存錄音，請完成後再結束。");
+    return;
+  }
 
-  if (!confirm(
+  if(!confirm(
     "確定提前結束測驗？" +
-    "已完成的錄音仍會保留，並提供基本回饋。"
+    "已完成的錄音將保留。"
   )) return;
 
-  if (phase === "answering") {
+  if(phase==="answering"){
     finishCurrent(true);
-  } else {
+  }else{
     finishExam();
   }
 };
 
-function updateSavedList() {
+function updateSavedList(){
 
   const list = $("savedList");
-
   list.replaceChildren();
 
-  records.forEach(r => {
+  records.forEach(r=>{
 
-    const item =
-      document.createElement("div");
+    const box = document.createElement("div");
+    box.className = "savedItem";
 
-    item.className = "savedItem";
+    const name = document.createElement("span");
+    name.textContent = "Question "+r.number;
 
-    const name =
-      document.createElement("span");
+    const state = document.createElement("span");
 
-    name.textContent =
-      "Question " + r.number;
+    if(r.quiet || r.wasMuted){
+      state.textContent = "⚠ 收音待確認";
+      state.className = "error";
+    }else if(r.savedLocally){
+      state.textContent = "✓ 音檔已保存";
+      state.className = "success";
+    }else{
+      state.textContent = "音檔暫存在頁面";
+    }
 
-    const state =
-      document.createElement("span");
-
-    state.textContent =
-      r.savedLocally ?
-      "✓ 錄音已保存" :
-      "暫存在目前頁面";
-
-    state.className =
-      r.savedLocally ? "success" : "error";
-
-    item.append(name,state);
-    list.append(item);
+    box.append(name,state);
+    list.append(box);
   });
 }
 
-// ==============================
-// 結束測驗及學習報告
-// ==============================
+// =========================
+// 完成測驗
+// =========================
 
-function finishExam() {
+async function finishExam(){
 
+  ++token;
   phase = "done";
-  audioToken++;
+  busy = true;
 
-  clearInterval(timerInterval);
-  clearInterval(meterInterval);
+  clearInterval(timerClock);
+  clearInterval(meterClock);
 
   speechSynthesis.cancel();
 
-  releaseMicrophone();
+  const item = activeRecorder;
+  activeRecorder = null;
+
+  if(item){
+    await stopRecording(item);
+  }
+
+  await releaseMic();
 
   hide("exam");
-
   renderResult(false);
 }
 
-function renderResult(recovered) {
+// =========================
+// 作答報告
+// =========================
+
+function renderResult(recovered){
 
   show("result");
 
@@ -1470,130 +1628,108 @@ function renderResult(recovered) {
   feedback.replaceChildren();
   report.replaceChildren();
 
-  const heading =
-    document.createElement("p");
+  const complete = records.length===10 &&
+    !records.some(r=>r.partial);
 
-  heading.textContent = recovered ?
-    "先前保存在此裝置的錄音紀錄" :
-    student.className + " 班 " +
-    student.number + " 號 " +
-    student.name +
-    "｜已錄製 " + records.length + "/10 題";
+  const s = recovered ?
+    records[0]?.student || {} : student;
+
+  const heading = document.createElement("p");
+
+  heading.textContent =
+    (s.className||"")+" 班 "+
+    (s.number||"")+" 號 "+
+    (s.name||"")+
+    "｜錄製 "+records.length+"/10 題";
 
   summary.append(heading);
 
-  if (!recovered) {
+  const type = document.createElement("p");
 
-    const type = document.createElement("p");
+  type.textContent = complete?
+    "完整測驗":
+    "提前結束／部分測驗";
 
-    type.textContent =
-      records.length === 10 &&
-      !records.some(r => r.partial) ?
-      "完整測驗" :
-      "提前結束測驗";
+  summary.append(type);
 
-    summary.append(type);
-  }
-
-  if (!records.length) {
+  if(!records.length){
 
     feedback.textContent =
-      "本次尚無有效錄音，暫時無法提供作答分析。" +
-      "建議重新測試麥克風後再練習。";
+      "目前沒有可供分析的錄音。" +
+      "請重新測試麥克風後再練習。";
 
     return;
   }
 
   const total = records.reduce(
-    (sum,r) => sum+r.duration,0
+    (a,r)=>a+r.duration,0
   );
 
-  const average = total/records.length;
-
-  const short = records.filter(r =>
-    r.duration < (r.number <= 5 ? 5 : 10)
+  const short = records.filter(r=>
+    r.duration<(r.number<=5?5:10)
   ).length;
 
-  const low = records.filter(r => r.quiet).length;
+  const quietCount = records.filter(
+    r=>r.quiet||r.wasMuted
+  ).length;
 
-  const feedbackBox =
-    document.createElement("div");
+  const box = document.createElement("div");
+  box.className = "instructions";
 
-  feedbackBox.className = "instructions";
-
-  const feedbackTitle =
-    document.createElement("h3");
-
-  feedbackTitle.textContent = "基本學習回饋";
-
-  feedbackBox.append(feedbackTitle);
+  const title = document.createElement("h3");
+  title.textContent = "基本學習回饋";
+  box.append(title);
 
   const messages = [
-    "已成功取得 " + records.length + " 份錄音。",
-    "錄音總時間：" + total.toFixed(1) + " 秒。",
-    "平均每題錄音時間：" +
-      average.toFixed(1) + " 秒。",
-    short ?
-      "有 " + short +
-      " 題錄音時間較短。請重聽確認是否有完整回答及理由。" :
-      "建議重聽每題答案，確認回答是否切題且完整。",
-    low ?
-      "有 " + low +
-      " 題收音偏低，請確認錄音品質。" :
-      "請逐題重聽，確認錄音清晰。",
-    "15秒題：建議使用直接回答、理由及細節。",
-    "30秒題：建議增加理由、例子與完整說明。",
-    "錄音長度不等於實際說話時間，不能直接換算英文能力分數。"
+    "已取得 "+records.length+" 份錄音。",
+    "錄音總時間："+total.toFixed(1)+" 秒。",
+    "平均錄音時間："+
+      (total/records.length).toFixed(1)+" 秒。",
+    short?
+      "有 "+short+
+      " 題錄音時間較短，請確認是否完整回答。":
+      "請重聽答案，確認是否切題及完整。",
+    quietCount?
+      "有 "+quietCount+
+      " 題收音待確認，不應直接視為未作答。":
+      "請逐題重聽確認錄音品質。",
+    "15秒題：直接回答、提供理由及細節。",
+    "30秒題：增加解釋、理由及具體例子。",
+    "提前結束不會因尚未進行的題目扣分。",
+    "錄音長度不等於實際說話時間，"+
+      "也不能直接換算英文能力分數。"
   ];
 
-  if (storageFailed) {
-    messages.push(
-      "部分錄音未能存入本機資料庫，" +
-      "請在離開頁面前下載。"
-    );
-  }
-
-  messages.forEach(text => {
+  messages.forEach(text=>{
 
     const p = document.createElement("p");
-
     p.textContent = text;
-
-    feedbackBox.append(p);
+    box.append(p);
   });
 
-  feedback.append(feedbackBox);
+  feedback.append(box);
 
-  records.forEach(record => {
+  records.forEach(record=>{
 
-    const box =
-      document.createElement("div");
+    const card = document.createElement("div");
+    card.className = "reportItem";
 
-    box.className = "reportItem";
+    const h = document.createElement("h3");
+    h.textContent = "Question "+record.number;
 
-    const h =
-      document.createElement("h3");
-
-    h.textContent =
-      "Question " + record.number;
-
-    const q =
-      document.createElement("p");
-
+    const q = document.createElement("p");
     q.textContent = record.question;
 
-    const info =
-      document.createElement("p");
-
+    const info = document.createElement("p");
     info.className = "small";
 
     info.textContent =
-      "錄音時間：" + record.duration + " 秒" +
-      (record.quiet ? "｜收音偏低" : "") +
-      (record.partial ? "｜提前結束" : "");
+      "錄音時間："+record.duration+" 秒"+
+      (record.quiet||record.wasMuted?
+        "｜收音待確認":"")+
+      (record.partial?"｜提前結束":"");
 
-    const player =
-      document.createElement("audio");
+    const player = document.createElement("audio");
 
     player.controls = true;
     player.preload = "metadata";
@@ -1603,49 +1739,73 @@ function renderResult(recovered) {
 
     player.src = url;
 
-    const button =
-      document.createElement("button");
+    const button = document.createElement("button");
 
     button.className = "secondary";
 
     button.textContent =
-      "下載第 " + record.number + " 題錄音";
+      "下載第 "+record.number+" 題錄音";
 
-    button.onclick = () => {
+    button.onclick = ()=>{
 
       let ext = "audio";
 
-      if (/mp4|aac/.test(record.mimeType)) {
+      if(/mp4|aac/.test(record.mimeType)){
         ext = "m4a";
-      } else if (/webm/.test(record.mimeType)) {
+      }else if(/webm/.test(record.mimeType)){
         ext = "webm";
-      } else if (/ogg/.test(record.mimeType)) {
+      }else if(/ogg/.test(record.mimeType)){
         ext = "ogg";
       }
 
-      const link =
-        document.createElement("a");
+      const link = document.createElement("a");
 
       link.href = url;
 
       link.download =
-        "GEPT_" + record.sessionId +
-        "_Q" + record.number + "." + ext;
+        "GEPT_"+record.sessionId+
+        "_Q"+record.number+"."+ext;
 
       link.click();
     };
 
-    box.append(h,q,info,player,button);
-    report.append(box);
+    card.append(h,q,info,player,button);
+    report.append(card);
   });
 }
 
-// 離開頁面時停止麥克風
-window.addEventListener("pagehide",() => {
-  clearInterval(timerInterval);
-  clearInterval(meterInterval);
+// =========================
+// 背景切換及離開網頁
+// =========================
+
+document.addEventListener(
+  "visibilitychange",()=>{
+
+    if(document.hidden &&
+       phase==="answering"){
+
+      finishCurrent(true);
+    }
+  }
+);
+
+window.addEventListener("pagehide",()=>{
+
+  ++token;
+
+  clearInterval(timerClock);
+  clearInterval(meterClock);
+
   speechSynthesis.cancel();
-  releaseMicrophone();
+
+  if(stream){
+    stream.getTracks().forEach(t=>t.stop());
+  }
+
+  if(context &&
+     context.state!=="closed"){
+    context.close().catch(()=>{});
+  }
 });
 
 </script>
