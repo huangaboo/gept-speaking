@@ -1,0 +1,710 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GEPT Speaking Examiner</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #edf3fa;
+  font-family: Arial, "Microsoft JhengHei", sans-serif;
+  color: #24364b;
+  line-height: 1.7;
+}
+main {
+  max-width: 650px;
+  margin: 24px auto;
+  padding: 25px;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 5px 25px #00000010;
+}
+h1 { font-size: 26px; color: #245c96; }
+h2 { color: #245c96; }
+.center { text-align: center; }
+small { color: #65758b; }
+label { display: block; margin-top: 15px; }
+input {
+  width: 100%;
+  padding: 12px;
+  font-size: 16px;
+  border: 1px solid #b9c8da;
+  border-radius: 8px;
+}
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 12px;
+  border: 0;
+  border-radius: 10px;
+  background: #285f99;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+button:disabled { opacity: .45; }
+.secondary { background: #64748b; }
+.danger { background: #ad3940; }
+.instructions {
+  padding: 18px;
+  background: #f1f6fc;
+  border-radius: 12px;
+}
+.timer {
+  font-size: 72px;
+  font-weight: bold;
+  font-variant-numeric: tabular-nums;
+  color: #285f99;
+}
+.mic { font-size: 60px; }
+.progress {
+  background: #e3eaf3;
+  height: 9px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+#bar {
+  background: #397bb8;
+  height: 100%;
+  width: 0%;
+}
+.hidden { display: none; }
+#status { min-height: 65px; }
+.answer {
+  padding: 15px;
+  border-bottom: 1px solid #ddd;
+  overflow-wrap: anywhere;
+}
+.warning { color: #a33b28; }
+@media(max-width: 600px) {
+  main { margin: 10px; padding: 20px; }
+}
+</style>
+</head>
+
+<body>
+<main>
+
+<section id="home">
+<div class="center">
+  <div style="font-size:55px">🎧</div>
+  <small>GEPT INTERMEDIATE SPEAKING</small>
+  <h1>全民英檢中級口說考官</h1>
+  <p>Listen · Think · Speak · Improve</p>
+</div>
+
+<div class="instructions">
+<h2>Test Instructions 測驗說明</h2>
+<p>① <b>10 Questions</b><br>
+本測驗共有10題，每次分類隨機抽題。</p>
+
+<p>② <b>Listen carefully.</b><br>
+考官會朗讀英文題目，不顯示題目文字。</p>
+
+<p>③ <b>Speak in English.</b><br>
+請使用耳機及麥克風，以英文口頭作答，
+不接受打字回答。</p>
+
+<p>④ <b>Watch the time.</b><br>
+第1–5題：每題15秒。<br>
+第6–10題：每題30秒。<br>
+朗讀完畢後開始倒數。</p>
+
+<p>⑤ <b>Say STOP.</b><br>
+回答完畢請說 STOP。
+時間到也會自動進入下一題。</p>
+
+<p>⑥ <b>Finish early.</b><br>
+你可以提前結束測驗，保留已完成的作答紀錄。</p>
+
+<p>⑦ <b>Review your answers.</b><br>
+結束後可以查看語音辨識的作答紀錄。
+本測試版尚未提供 AI 評分。</p>
+
+<p><small>請允許麥克風權限。語音辨識可能由瀏覽器服務處理。
+本網站程式不會將姓名或成績上傳至教師資料庫。</small></p>
+</div>
+
+<label>Class 班級</label>
+<input id="className" placeholder="例如：201">
+
+<label>Student Number 座號</label>
+<input id="studentNumber" type="number"
+min="1" max="99" placeholder="例如：15">
+
+<label>Student Name 姓名</label>
+<input id="studentName" placeholder="請輸入姓名或學生代碼">
+
+<label>
+<input id="agree" type="checkbox"
+style="width:auto">
+我已閱讀說明，並準備好耳機及麥克風。
+</label>
+
+<button id="start">Start Speaking Test</button>
+<p id="error" class="warning"></p>
+</section>
+
+<section id="test" class="hidden center">
+<small>GEPT SPEAKING TEST</small>
+<h2 id="questionNumber"></h2>
+<div class="progress"><div id="bar"></div></div>
+
+<div class="mic" id="mic">🎧</div>
+<h2 id="phase">Listen carefully.</h2>
+<div class="timer" id="timer">00:15</div>
+<p id="status"></p>
+
+<button id="audioRetry" class="hidden">
+播放題目
+</button>
+
+<button id="micRetry" class="hidden">
+重新啟動麥克風
+</button>
+
+<button id="stopButton" class="secondary" disabled>
+Finish Answer 結束本題
+</button>
+
+<button id="finish" class="danger">
+Finish Test Early 提前結束測驗
+</button>
+</section>
+
+<section id="result" class="hidden">
+<h2>Speaking Test Report</h2>
+<div id="summary"></div>
+<div id="answers"></div>
+<button id="download">下載作答紀錄</button>
+<button onclick="location.reload()">重新開始</button>
+</section>
+</main>
+
+<script>
+const bank = [
+[
+"Do you prefer studying alone or with friends? Why?",
+"Do you enjoy listening to music while studying? Why or why not?",
+"Do you prefer summer or winter? Why?",
+"Do you like trying new kinds of food? Why or why not?",
+"Do you prefer reading books or watching movies? Why?",
+"Do you enjoy playing sports? Why or why not?",
+"Do you prefer cats or dogs? Why?",
+"Do you enjoy getting up early? Why or why not?",
+"Do you prefer eating at home or eating out? Why?",
+"Do you like shopping online? Why or why not?"
+],
+[
+"Have you ever traveled abroad? Tell me about it. If not, where would you like to go?",
+"Have you ever joined a school competition? Tell me about it. If not, would you like to join one?",
+"Have you ever cooked for your family? Tell me about it. If not, what would you like to cook?",
+"Have you ever done volunteer work? Tell me about it. If not, would you like to try?",
+"Have you ever visited a museum? Tell me about it. If not, would you like to visit one?",
+"Have you ever gone camping? Tell me about it. If not, would you like to try?",
+"Have you ever watched a live concert? Tell me about it. If not, would you like to attend one?",
+"Have you ever made a gift for someone? Tell me about it. If not, what would you make?",
+"Have you ever talked to a foreign visitor? Tell me about it. If not, would you like to?",
+"Have you ever taken a long train trip? Tell me about it. If not, where would you like to go?"
+],
+[
+"What is your favorite subject at school? Tell me about it.",
+"Where do you usually go on weekends? Tell me about it.",
+"Who is someone you admire? Tell me about that person.",
+"What is your favorite Taiwanese food? Tell me about it.",
+"What is your favorite way to relax? Tell me about it.",
+"What is your favorite season? Tell me about it.",
+"Which school activity do you enjoy most? Tell me about it.",
+"What is your favorite holiday? Tell me about it.",
+"What is your favorite place in your hometown? Tell me about it.",
+"What is your favorite kind of music? Tell me about it."
+],
+[
+"You arrive at school and realize that you forgot your homework. What will you do?",
+"You lose your wallet on a bus. What will you do?",
+"Someone is making noise in the library. What will you do?",
+"You miss the last bus home. What will you do?",
+"You spill a drink on your friend's book. What will you do?",
+"Your phone runs out of battery when you are lost. What will you do?",
+"You find a wallet on the street. What will you do?",
+"You forget your friend's birthday. What will you do?",
+"You get on the wrong train. What will you do?",
+"You break something in a store by accident. What will you do?"
+],
+[
+"Your friend is nervous about an exam. What will you say to encourage your friend?",
+"You receive the wrong drink at a cafe. What will you say to the clerk?",
+"Your friend wants to copy your homework. What will you say?",
+"You arrive late for class. What will you say to your teacher?",
+"Your classmate has forgotten to return your book. What will you say?",
+"You want to borrow a pen from a stranger. What will you say?",
+"Your friend looks upset. What will you say?",
+"You want to invite a friend to your birthday party. What will you say?",
+"You need directions to the train station. What will you say?",
+"You cannot attend your friend's party. What will you say?"
+],
+[
+"Do you think students should exercise every day? Why or why not?",
+"Do you think English is important for your future? Why or why not?",
+"Do you usually use your phone before going to bed? Why or why not?",
+"Do you think high school students should have part-time jobs? Why or why not?",
+"Do you think teenagers should spend less time on social media? Why or why not?",
+"Do you think eating breakfast is important? Why or why not?",
+"Do you think students should learn how to cook? Why or why not?",
+"Do you enjoy working in groups? Why or why not?",
+"Do you think reading every day is a good habit? Why or why not?",
+"Do you think traveling is a good way to learn? Why or why not?"
+],
+[
+"When was the last time you felt proud of yourself? Tell me about it.",
+"What was the most memorable day of your school life? Tell me about it.",
+"When was the last time you helped someone? Tell me about it.",
+"What is a challenge you have faced? Tell me about it.",
+"Tell me about a time when you learned from a mistake.",
+"What was your most enjoyable vacation? Tell me about it.",
+"When was the last time you tried something new? Tell me about it.",
+"What is a memorable experience with your friends? Tell me about it.",
+"Tell me about a time when someone helped you.",
+"What is something interesting you learned recently? Tell me about it."
+],
+[
+"If you could travel anywhere, where would you go? Why?",
+"If you could learn a new skill, what would it be? Why?",
+"What kind of job would you like to have in the future? Please explain.",
+"If you could change one thing about your school, what would it be? Why?",
+"If you had an extra hour every day, how would you spend it? Why?",
+"If you could meet any famous person, who would you choose? Why?",
+"What would your ideal weekend look like? Please explain.",
+"If you could invent something useful, what would it be? Why?",
+"What kind of city would you like to live in? Why?",
+"If you could start a school club, what would it be? Why?"
+],
+[
+"Your foreign friend is visiting Taiwan. What places and foods would you recommend?",
+"Your friend spends too much time playing video games. What advice would you give?",
+"You are interviewing your favorite celebrity. What questions would you ask?",
+"Your classmate wants to improve their English. What advice would you give?",
+"You are introducing your school to an exchange student. What would you say?",
+"Your friend wants to develop healthier habits. What advice would you give?",
+"You are welcoming a new student to your class. What would you say?",
+"Your friend is having trouble managing time. What advice would you give?",
+"You are recommending a book or movie to a friend. What would you say?",
+"Your friend wants to visit your hometown. What suggestions would you give?"
+],
+[
+"Do you agree that students should be allowed to use smartphones in class? Please explain.",
+"Do you agree that schools should give students less homework? Please explain.",
+"Do you agree that students should wear school uniforms? Please explain.",
+"Do you agree that students should use AI tools for homework? Please explain.",
+"Do you agree that schools should start later in the morning? Please explain.",
+"Do you agree that school lunches should be free? Please explain.",
+"Do you agree that teenagers should have limits on social media use? Please explain.",
+"Do you agree that every student should do volunteer work? Please explain.",
+"Do you agree that schools should have fewer written exams? Please explain.",
+"Do you agree that single-use plastic bags should be banned? Please explain."
+]
+];
+
+const $ = id => document.getElementById(id);
+const Recognition = window.SpeechRecognition ||
+                    window.webkitSpeechRecognition;
+
+let questions = [];
+let records = [];
+let current = 0;
+let remaining = 15;
+let clock;
+let recognition;
+let phase = "idle";
+let transcript = "";
+let interim = "";
+let session = 0;
+let turn = 0;
+let student = {};
+let advancing = false;
+let deadline = 0;
+
+function speak(text, callback, failure) {
+  speechSynthesis.cancel();
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = "en-US";
+  utterance.rate = 0.9;
+  utterance.onend = callback;
+  utterance.onerror = failure;
+  speechSynthesis.speak(utterance);
+}
+
+$("start").onclick = async function() {
+  const error = $("error");
+  error.textContent = "";
+
+  if (!$("className").value.trim() ||
+      !$("studentNumber").value ||
+      !$("studentName").value.trim() ||
+      !$("agree").checked) {
+    error.textContent = "請填寫資料並確認測驗說明。";
+    return;
+  }
+
+  if (!Recognition || !window.speechSynthesis ||
+      !navigator.mediaDevices?.getUserMedia) {
+    error.textContent =
+      "此瀏覽器不支援必要的語音功能。請嘗試 Safari 或 Chrome。";
+    return;
+  }
+
+  this.disabled = true;
+
+  student = {
+    class: $("className").value.trim(),
+    number: $("studentNumber").value,
+    name: $("studentName").value.trim()
+  };
+
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({
+      audio: true
+    });
+    stream.getTracks().forEach(track => track.stop());
+  } catch(e) {
+    error.textContent = "無法使用麥克風，請檢查瀏覽器權限。";
+    this.disabled = false;
+    return;
+  }
+
+  questions = bank.map(group =>
+    group[Math.floor(Math.random() * group.length)]
+  );
+
+  records = [];
+  current = 0;
+  session++;
+
+  $("home").classList.add("hidden");
+  $("test").classList.remove("hidden");
+
+  showQuestion();
+};
+
+function showQuestion() {
+  clearInterval(clock);
+  advancing = false;
+  transcript = "";
+  interim = "";
+  remaining = current < 5 ? 15 : 30;
+
+  $("questionNumber").textContent =
+    "Question " + (current + 1) + " / 10";
+
+  $("bar").style.width = current * 10 + "%";
+  $("timer").textContent = "00:" + remaining;
+  $("stopButton").disabled = true;
+  $("micRetry").classList.add("hidden");
+
+  playQuestion();
+}
+
+function playQuestion() {
+  const activeSession = session;
+  const activeTurn = ++turn;
+  phase = "listening";
+
+  $("phase").textContent = "Listen carefully.";
+  $("mic").textContent = "🎧";
+  $("status").textContent = "請聆聽英文題目";
+  $("audioRetry").classList.add("hidden");
+
+  const numbers = [
+    "one","two","three","four","five",
+    "six","seven","eight","nine","ten"
+  ];
+
+  function failed() {
+    if (session !== activeSession ||
+        turn !== activeTurn ||
+        phase !== "listening") return;
+
+    $("status").textContent =
+      "若未聽見題目，請按下播放題目按鈕。";
+    $("audioRetry").classList.remove("hidden");
+  }
+
+  speak(
+    "Number " + numbers[current] + ". " + questions[current],
+    function() {
+      if (session === activeSession &&
+          turn === activeTurn &&
+          phase === "listening") startAnswer();
+    },
+    failed
+  );
+
+  setTimeout(failed, 2000);
+}
+
+$("audioRetry").onclick = playQuestion;
+
+function startAnswer() {
+  phase = "starting";
+  $("mic").textContent = "🎙️";
+  $("phase").textContent = "Get ready to speak.";
+  $("status").textContent = "正在啟動語音辨識…";
+  startRecognition();
+}
+
+function startClock() {
+  deadline = Date.now() + remaining * 1000;
+  clearInterval(clock);
+
+  clock = setInterval(() => {
+    remaining = Math.max(
+      0, Math.ceil((deadline - Date.now()) / 1000)
+    );
+
+    $("timer").textContent =
+      "00:" + String(remaining).padStart(2, "0");
+
+    if (remaining <= 0) finishAnswer(false);
+  }, 200);
+}
+
+function startRecognition() {
+  const activeTurn = turn;
+  const activeSession = session;
+
+  const r = new Recognition();
+  recognition = r;
+  r.lang = "en-US";
+  r.continuous = true;
+  r.interimResults = true;
+
+  let committed = false;
+  let failed = false;
+
+  const base = transcript;
+
+  function valid() {
+    return session === activeSession &&
+           turn === activeTurn &&
+           recognition === r;
+  }
+
+  r.onstart = function() {
+    if (!valid()) return;
+    phase = "answering";
+    $("phase").textContent = "Your turn to speak.";
+    $("status").textContent = "請用英文回答，結束時說 STOP。";
+    $("stopButton").disabled = false;
+    $("micRetry").classList.add("hidden");
+    startClock();
+  };
+
+  r.onresult = function(event) {
+    if (!valid()) return;
+
+    let finalText = "";
+    let temporary = "";
+
+    for (let i = 0; i < event.results.length; i++) {
+      const text = event.results[i][0].transcript;
+      if (event.results[i].isFinal) {
+        finalText += " " + text;
+      } else {
+        temporary += " " + text;
+      }
+    }
+
+    transcript = (base + " " + finalText).trim();
+    interim = temporary.trim();
+
+    if (/\bstop[.!?]?\s*$/i.test(transcript)) {
+      finishAnswer(false);
+    }
+  };
+
+  r.onerror = function(event) {
+    if (!valid() || phase === "finishing") return;
+
+    if (event.error === "no-speech") return;
+
+    failed = true;
+    clearInterval(clock);
+    phase = "error";
+
+    $("status").textContent =
+      "語音辨識中斷，請重新啟動麥克風：" +
+      event.error;
+
+    $("micRetry").classList.remove("hidden");
+    $("stopButton").disabled = true;
+  };
+
+  r.onend = function() {
+    if (!valid()) return;
+
+    if (!committed) {
+      transcript = (transcript + " " + interim).trim();
+      interim = "";
+      committed = true;
+    }
+
+    if (phase === "answering" && !failed) {
+      if (remaining > 0) {
+        clearInterval(clock);
+        phase = "starting";
+        startRecognition();
+      } else {
+        finishAnswer(false);
+      }
+    }
+  };
+
+  try {
+    r.start();
+  } catch(e) {
+    clearInterval(clock);
+    phase = "error";
+    $("status").textContent = "請重新啟動麥克風。";
+    $("micRetry").classList.remove("hidden");
+  }
+}
+
+$("micRetry").onclick = startRecognition;
+
+function finishAnswer(endTest) {
+  if (advancing) return;
+  advancing = true;
+
+  clearInterval(clock);
+  phase = "finishing";
+
+  $("stopButton").disabled = true;
+  $("micRetry").classList.add("hidden");
+  $("status").textContent = "正在儲存答案…";
+
+  try {
+    recognition?.stop();
+  } catch(e) {}
+
+  const activeSession = session;
+
+  setTimeout(() => {
+    if (session !== activeSession) return;
+
+    const answer = (transcript + " " + interim)
+      .replace(/\bstop[.!?]?\s*$/i, "")
+      .trim();
+
+    records.push({
+      number: current + 1,
+      question: questions[current],
+      answer: answer
+    });
+
+    current++;
+
+    if (endTest || current >= 10) {
+      showResult();
+    } else {
+      showQuestion();
+    }
+  }, 1000);
+}
+
+$("stopButton").onclick = () => finishAnswer(false);
+
+$("finish").onclick = function() {
+  if (advancing) return;
+
+  if (!confirm(
+    "確定提前結束？系統將保留目前的作答紀錄。"
+  )) return;
+
+  if (phase === "answering" ||
+      transcript.trim() || interim.trim()) {
+    finishAnswer(true);
+  } else {
+    showResult();
+  }
+};
+
+function showResult() {
+  session++;
+  phase = "done";
+  clearInterval(clock);
+  speechSynthesis.cancel();
+
+  try {
+    recognition?.abort();
+  } catch(e) {}
+
+  $("test").classList.add("hidden");
+  $("result").classList.remove("hidden");
+
+  const answered = records.filter(r => r.answer).length;
+
+  $("summary").textContent =
+    student.class + " 班 " +
+    student.number + " 號 " +
+    student.name +
+    "｜已進行 " + records.length + "/10 題" +
+    "｜有辨識內容 " + answered + " 題" +
+    (records.length === 10 ?
+      "｜完整測驗" : "｜提前結束");
+
+  const answers = $("answers");
+  answers.replaceChildren();
+
+  records.forEach(r => {
+    const box = document.createElement("div");
+    box.className = "answer";
+
+    const heading = document.createElement("h3");
+    heading.textContent = "Question " + r.number;
+
+    const question = document.createElement("p");
+    question.textContent = r.question;
+
+    const answer = document.createElement("p");
+    answer.textContent =
+      "Your answer: " +
+      (r.answer || "未辨識到有效答案");
+
+    box.append(heading, question, answer);
+    answers.append(box);
+  });
+
+  const notice = document.createElement("p");
+  notice.textContent =
+    "本版本僅提供語音辨識紀錄，尚未串接 AI 評分。辨識結果可能與實際口說有差異。";
+  answers.append(notice);
+}
+
+$("download").onclick = function() {
+  const report = {
+    student,
+    completed: records.length,
+    status: records.length === 10 ?
+      "complete" : "partial",
+    answers: records
+  };
+
+  const blob = new Blob(
+    [JSON.stringify(report, null, 2)],
+    {type: "application/json;charset=utf-8"}
+  );
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "GEPT-speaking-report.json";
+  link.click();
+
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+};
+</script>
+</body>
+</html>
