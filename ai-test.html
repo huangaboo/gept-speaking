@@ -1,1 +1,721 @@
 
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1">
+<title>GEPT Local AI Test</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  background:#edf3fa;
+  color:#24364b;
+  font-family:Arial,sans-serif;
+  line-height:1.7;
+}
+
+main{
+  max-width:600px;
+  margin:18px auto;
+  padding:24px;
+  background:white;
+  border-radius:20px;
+  box-shadow:0 4px 24px #00000012;
+}
+
+h1{
+  font-size:25px;
+  color:#285f99;
+}
+
+.center{text-align:center}
+
+button{
+  width:100%;
+  padding:16px;
+  margin:8px 0;
+  border:0;
+  border-radius:12px;
+  background:#285f99;
+  color:white;
+  font-size:17px;
+  cursor:pointer;
+}
+
+button:disabled{opacity:.4}
+
+.green{background:#25835c}
+.red{background:#ad3940}
+
+.notice{
+  background:#f0f6fc;
+  padding:16px;
+  border-radius:12px;
+  margin:15px 0;
+}
+
+progress{
+  width:100%;
+  height:18px;
+}
+
+.timer{
+  font-size:64px;
+  font-weight:bold;
+  color:#285f99;
+}
+
+#result{
+  background:#eef8f1;
+  padding:18px;
+  border-radius:12px;
+  min-height:80px;
+  overflow-wrap:anywhere;
+}
+
+audio{width:100%;margin:12px 0}
+
+.small{
+  font-size:13px;
+  color:#64748b;
+}
+
+@media(max-width:600px){
+  main{margin:8px;padding:18px}
+}
+</style>
+</head>
+
+<body>
+
+<main>
+
+<div class="center">
+
+<div style="font-size:55px">🎙️</div>
+
+<div class="small">
+GEPT LOCAL AI LAB V1.0
+</div>
+
+<h1>免費 AI 語音辨識實驗</h1>
+
+<p>Whisper Tiny English</p>
+
+</div>
+
+<div class="notice">
+
+<b>測試流程 Instructions</b>
+
+<p>
+1. 載入免費 AI 模型。
+</p>
+
+<p>
+2. 按下麥克風，說15秒英文。
+</p>
+
+<p>
+3. 系統自動辨識錄音內容。
+</p>
+
+<p>
+4. 查看英文辨識結果及處理時間。
+</p>
+
+<p>
+首次使用需要下載 AI 模型及執行元件，
+建議連接 Wi-Fi。
+請保持網頁在前景。
+</p>
+
+<p>
+此實驗不要求姓名或學生資料。
+語音辨識在目前裝置執行，
+程式不會主動上傳錄音。
+</p>
+
+</div>
+
+<h3>① AI Model 模型載入</h3>
+
+<button id="load">
+載入免費 AI 模型
+</button>
+
+<progress id="progress"
+max="100" value="0">
+</progress>
+
+<p id="modelStatus">
+尚未載入 AI 模型
+</p>
+
+<h3>② Speaking Test 錄音測試</h3>
+
+<div class="notice">
+Please tell me about your favorite food
+and explain why you like it.
+</div>
+
+<div class="center">
+
+<div id="timer" class="timer">
+00:15
+</div>
+
+<button id="record"
+class="green" disabled>
+🎙️ Tap to Speak 開始錄音
+</button>
+
+<button id="stop"
+class="red" disabled>
+Finish Answer 結束錄音
+</button>
+
+</div>
+
+<p id="recordStatus"></p>
+
+<audio id="audio"
+controls></audio>
+
+<button id="recognize" disabled>
+重新辨識這段錄音
+</button>
+
+<h3>③ AI Recognition 辨識結果</h3>
+
+<div id="result">
+辨識結果將顯示在這裡。
+</div>
+
+<p id="speed"></p>
+
+<p id="details" class="small"></p>
+
+<button onclick="location.reload()">
+重新開始
+</button>
+
+</main>
+
+<script type="module">
+
+const $ = id =>
+  document.getElementById(id);
+
+let transcriber = null;
+let stream = null;
+let recorder = null;
+let chunks = [];
+let blob = null;
+let audioURL = "";
+let timer = null;
+let startedAt = 0;
+let busy = false;
+
+const load = $("load");
+const record = $("record");
+const stop = $("stop");
+const recognize = $("recognize");
+
+$("details").textContent =
+  navigator.userAgent;
+
+if(
+  !window.isSecureContext ||
+  !navigator.mediaDevices?.getUserMedia ||
+  !window.MediaRecorder
+){
+
+  $("modelStatus").textContent =
+    "此瀏覽器不支援必要的錄音功能。";
+
+  load.disabled = true;
+}
+
+function releaseMic(){
+
+  if(stream){
+
+    stream.getTracks().forEach(
+      track => track.stop()
+    );
+  }
+
+  stream = null;
+}
+
+function audioMode(type){
+
+  try{
+
+    if(navigator.audioSession){
+
+      navigator.audioSession.type = type;
+    }
+
+  }catch(e){}
+}
+
+// 載入免費本機AI模型
+
+load.onclick = async ()=>{
+
+  load.disabled = true;
+
+  $("modelStatus").textContent =
+    "正在載入 AI 程式...";
+
+  const begin = performance.now();
+
+  try{
+
+    const {pipeline,env} = await import(
+      "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1"
+    );
+
+    env.allowLocalModels = false;
+
+    env.useBrowserCache = true;
+
+    // 優先採用單執行緒，提高相容性
+    env.backends.onnx.wasm.numThreads = 1;
+
+    transcriber = await pipeline(
+
+      "automatic-speech-recognition",
+
+      "onnx-community/whisper-tiny.en",
+
+      {
+        device:"wasm",
+        dtype:"q8",
+
+        progress_callback:data=>{
+
+          if(data.status==="progress"){
+
+            const p = Math.round(
+              data.progress || 0
+            );
+
+            $("progress").value =
+              Math.min(100,p);
+
+            $("modelStatus").textContent =
+              "正在下載："+data.file+
+              "｜"+p+"%";
+          }
+
+          if(data.status==="initiate"){
+
+            $("modelStatus").textContent =
+              "準備下載模型："+data.file;
+          }
+
+          if(data.status==="done"){
+
+            $("modelStatus").textContent =
+              "已完成："+data.file;
+          }
+
+          if(data.status==="ready"){
+
+            $("modelStatus").textContent =
+              "AI 模型初始化完成。";
+          }
+        }
+      }
+    );
+
+    const seconds = (
+      (performance.now()-begin)/1000
+    ).toFixed(1);
+
+    $("progress").value = 100;
+
+    $("modelStatus").textContent =
+      "✅ AI 模型已載入！耗時 "+
+      seconds+" 秒。";
+
+    record.disabled = false;
+
+  }catch(e){
+
+    $("modelStatus").textContent =
+      "❌ AI 載入失敗："+e.message;
+
+    load.disabled = false;
+
+    console.error(e);
+  }
+};
+
+// 選擇錄音格式
+
+function getOptions(){
+
+  const formats = [
+
+    "audio/mp4",
+    "audio/webm;codecs=opus",
+    "audio/webm",
+    "audio/ogg;codecs=opus"
+
+  ];
+
+  for(const type of formats){
+
+    if(
+      typeof MediaRecorder.isTypeSupported
+      ==="function" &&
+      MediaRecorder.isTypeSupported(type)
+    ){
+
+      return {mimeType:type};
+    }
+  }
+
+  return {};
+}
+
+// 手動啟動錄音
+
+record.onclick = async ()=>{
+
+  if(busy) return;
+
+  busy = true;
+
+  record.disabled = true;
+  recognize.disabled = true;
+
+  $("audio").pause();
+
+  $("timer").textContent = "00:15";
+
+  $("recordStatus").textContent =
+    "正在啟動麥克風...";
+
+  try{
+
+    audioMode("play-and-record");
+
+    stream = await navigator.mediaDevices
+      .getUserMedia({
+        audio:true,
+        video:false
+      });
+
+    chunks = [];
+
+    try{
+
+      recorder = new MediaRecorder(
+        stream,getOptions()
+      );
+
+    }catch(e){
+
+      recorder = new MediaRecorder(
+        stream
+      );
+    }
+
+    let failed = false;
+
+    recorder.ondataavailable = event=>{
+
+      if(event.data && event.data.size>0){
+
+        chunks.push(event.data);
+      }
+    };
+
+    recorder.onstart = ()=>{
+
+      startedAt = Date.now();
+
+      stop.disabled = false;
+
+      $("recordStatus").textContent =
+        "🔴 Recording... 請開口說英文";
+
+      timer = setInterval(()=>{
+
+        const remaining = Math.max(
+          0,
+          15-Math.floor(
+            (Date.now()-startedAt)/1000
+          )
+        );
+
+        $("timer").textContent =
+          "00:"+
+          String(remaining).padStart(2,"0");
+
+        if(remaining===0){
+
+          finishRecording();
+        }
+
+      },100);
+    };
+
+    recorder.onerror = event=>{
+
+      failed = true;
+
+      clearInterval(timer);
+
+      releaseMic();
+
+      $("recordStatus").textContent =
+        "錄音發生錯誤，請重試。";
+
+      record.disabled = false;
+      stop.disabled = true;
+      busy = false;
+    };
+
+    recorder.onstop = async ()=>{
+
+      clearInterval(timer);
+
+      const mimeType =
+        recorder.mimeType ||
+        chunks[0]?.type ||
+        "application/octet-stream";
+
+      const newBlob = new Blob(
+        chunks,{type:mimeType}
+      );
+
+      releaseMic();
+
+      audioMode("playback");
+
+      if(failed) return;
+
+      if(newBlob.size<100){
+
+        $("recordStatus").textContent =
+          "未取得有效錄音，請重新錄製。";
+
+        record.disabled = false;
+        busy = false;
+        return;
+      }
+
+      blob = newBlob;
+
+      if(audioURL){
+
+        URL.revokeObjectURL(audioURL);
+      }
+
+      audioURL =
+        URL.createObjectURL(blob);
+
+      $("audio").src = audioURL;
+
+      $("recordStatus").textContent =
+        "✅ 錄音完成，檔案大小 "+
+        Math.round(blob.size/1024)+
+        " KB";
+
+      await transcribeAudio();
+    };
+
+    recorder.start();
+
+  }catch(e){
+
+    releaseMic();
+
+    $("recordStatus").textContent =
+      "麥克風啟動失敗："+e.message;
+
+    record.disabled = false;
+    busy = false;
+  }
+};
+
+function finishRecording(){
+
+  clearInterval(timer);
+
+  stop.disabled = true;
+
+  if(
+    recorder &&
+    recorder.state!=="inactive"
+  ){
+
+    recorder.stop();
+  }
+
+  $("recordStatus").textContent =
+    "正在保存錄音...";
+}
+
+stop.onclick = finishRecording;
+
+// 音檔轉成16kHz單聲道
+
+async function prepareAudio(file){
+
+  const AC =
+    window.AudioContext ||
+    window.webkitAudioContext;
+
+  const context = new AC();
+
+  try{
+
+    const buffer =
+      await file.arrayBuffer();
+
+    const decoded =
+      await context.decodeAudioData(
+        buffer
+      );
+
+    const length = Math.max(
+      1,
+      Math.ceil(decoded.duration*16000)
+    );
+
+    const offline =
+      new OfflineAudioContext(
+        1,length,16000
+      );
+
+    const source =
+      offline.createBufferSource();
+
+    source.buffer = decoded;
+
+    source.connect(
+      offline.destination
+    );
+
+    source.start();
+
+    const rendered =
+      await offline.startRendering();
+
+    return new Float32Array(
+      rendered.getChannelData(0)
+    );
+
+  }finally{
+
+    await context.close().catch(()=>{});
+  }
+}
+
+// 本機Whisper英文語音辨識
+
+async function transcribeAudio(){
+
+  if(!blob || !transcriber){
+
+    busy = false;
+    return;
+  }
+
+  busy = true;
+
+  record.disabled = true;
+  recognize.disabled = true;
+
+  $("result").textContent =
+    "AI 正在辨識英文錄音...";
+
+  $("speed").textContent = "";
+
+  const begin = performance.now();
+
+  try{
+
+    const audioData =
+      await prepareAudio(blob);
+
+    let peak = 0;
+
+    for(let i=0;i<audioData.length;i++){
+
+      peak = Math.max(
+        peak,Math.abs(audioData[i])
+      );
+    }
+
+    if(peak<0.001){
+
+      throw new Error(
+        "錄音訊號接近靜音，請重聽確認。"
+      );
+    }
+
+    const output =
+      await transcriber(audioData,{
+        return_timestamps:false
+      });
+
+    const text =
+      output.text?.trim() || "";
+
+    $("result").textContent =
+      text ||
+      "未辨識到英文內容，請重聽錄音。";
+
+    const elapsed = (
+      (performance.now()-begin)/1000
+    ).toFixed(1);
+
+    $("speed").textContent =
+      "AI 辨識處理時間："+elapsed+" 秒";
+
+  }catch(e){
+
+    $("result").textContent =
+      "辨識失敗："+e.message+
+      "。原始錄音仍可播放。";
+
+    console.error(e);
+
+  }finally{
+
+    busy = false;
+
+    record.disabled = false;
+
+    recognize.disabled = false;
+  }
+}
+
+recognize.onclick = ()=>{
+
+  if(!busy){
+
+    transcribeAudio();
+  }
+};
+
+window.addEventListener(
+  "pagehide",releaseMic
+);
+
+</script>
+</body>
+</html>
+
