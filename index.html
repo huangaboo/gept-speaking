@@ -3,84 +3,153 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GEPT Speaking Examiner</title>
+<meta name="viewport"
+content="width=device-width, initial-scale=1">
+<title>GEPT Speaking Examiner V2.0</title>
+
 <style>
-* { box-sizing: border-box; }
+* { box-sizing:border-box; }
+
 body {
-  margin: 0;
-  background: #edf3fa;
-  font-family: Arial, "Microsoft JhengHei", sans-serif;
-  color: #24364b;
-  line-height: 1.7;
+  margin:0;
+  background:#edf3fa;
+  color:#24364b;
+  font-family:Arial,"Microsoft JhengHei",sans-serif;
+  line-height:1.7;
 }
+
 main {
-  max-width: 650px;
-  margin: 24px auto;
-  padding: 25px;
-  background: white;
-  border-radius: 20px;
-  box-shadow: 0 5px 25px #00000010;
+  max-width:640px;
+  margin:20px auto;
+  padding:24px;
+  background:white;
+  border-radius:20px;
+  box-shadow:0 4px 24px #00000012;
 }
-h1 { font-size: 26px; color: #245c96; }
-h2 { color: #245c96; }
-.center { text-align: center; }
-small { color: #65758b; }
-label { display: block; margin-top: 15px; }
-input {
-  width: 100%;
-  padding: 12px;
-  font-size: 16px;
-  border: 1px solid #b9c8da;
-  border-radius: 8px;
-}
-button {
-  width: 100%;
-  padding: 14px;
-  margin-top: 12px;
-  border: 0;
-  border-radius: 10px;
-  background: #285f99;
-  color: white;
-  font-size: 16px;
-  cursor: pointer;
-}
-button:disabled { opacity: .45; }
-.secondary { background: #64748b; }
-.danger { background: #ad3940; }
+
+h1,h2,h3 { color:#285f99; }
+h1 { font-size:26px; }
+
+.center { text-align:center; }
+.hidden { display:none !important; }
+.small { font-size:13px;color:#64748b; }
+
 .instructions {
-  padding: 18px;
-  background: #f1f6fc;
-  border-radius: 12px;
+  background:#f0f6fc;
+  border-radius:12px;
+  padding:18px;
 }
+
+label {
+  display:block;
+  margin-top:14px;
+}
+
+input {
+  width:100%;
+  font-size:16px;
+  padding:12px;
+  border:1px solid #b9c8da;
+  border-radius:9px;
+}
+
+button {
+  width:100%;
+  margin-top:12px;
+  padding:14px;
+  border:0;
+  border-radius:10px;
+  background:#285f99;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+  touch-action:manipulation;
+}
+
+button:disabled { opacity:.4; }
+.secondary { background:#64748b; }
+.danger { background:#ad3940; }
+.green { background:#25835c; }
+
 .timer {
-  font-size: 72px;
-  font-weight: bold;
-  font-variant-numeric: tabular-nums;
-  color: #285f99;
+  font-size:76px;
+  font-weight:bold;
+  line-height:1.4;
+  color:#285f99;
+  font-variant-numeric:tabular-nums;
 }
-.mic { font-size: 60px; }
+
+.symbol { font-size:58px; }
+
 .progress {
-  background: #e3eaf3;
-  height: 9px;
-  border-radius: 10px;
-  overflow: hidden;
+  height:9px;
+  background:#e3eaf3;
+  overflow:hidden;
+  border-radius:10px;
 }
-#bar {
-  background: #397bb8;
-  height: 100%;
-  width: 0%;
+
+#progressBar {
+  height:100%;
+  width:0%;
+  background:#397bb8;
+  transition:width .3s;
 }
-.hidden { display: none; }
-#status { min-height: 65px; }
-.answer {
-  padding: 15px;
-  border-bottom: 1px solid #ddd;
-  overflow-wrap: anywhere;
+
+.meter {
+  height:18px;
+  background:#e3eaf3;
+  border-radius:10px;
+  overflow:hidden;
+  margin:16px 0;
 }
-.warning { color: #a33b28; }
-@media(max-width: 600px) {
-  main { margin: 10px; padding: 20px; }
+
+#volumeBar {
+  height:100%;
+  width:0%;
+  background:#27a46c;
+  transition:width .08s;
+}
+
+.notice {
+  padding:12px;
+  margin:12px 0;
+  border-radius:9px;
+  background:#fff3db;
+  color:#875b10;
+}
+
+.success { color:#218458; }
+.error { color:#ad3940; }
+
+#status {
+  min-height:58px;
+}
+
+.savedItem {
+  display:flex;
+  justify-content:space-between;
+  padding:8px;
+  border-bottom:1px solid #edf1f5;
+  font-size:14px;
+}
+
+.reportItem {
+  border:1px solid #dce5ef;
+  padding:16px;
+  border-radius:12px;
+  margin:15px 0;
+}
+
+audio {
+  width:100%;
+  margin:12px 0;
+}
+
+@media(max-width:600px) {
+  main {
+    margin:8px;
+    padding:18px;
+  }
 }
 </style>
 </head>
@@ -88,103 +157,222 @@ button:disabled { opacity: .45; }
 <body>
 <main>
 
+<!-- 首頁 -->
 <section id="home">
+
 <div class="center">
-  <div style="font-size:55px">🎧</div>
-  <small>GEPT INTERMEDIATE SPEAKING</small>
+  <div class="symbol">🎧</div>
+  <div class="small">
+    GEPT INTERMEDIATE SPEAKING V2.0
+  </div>
   <h1>全民英檢中級口說考官</h1>
   <p>Listen · Think · Speak · Improve</p>
 </div>
 
+<div id="browserWarning"
+class="notice hidden"></div>
+
 <div class="instructions">
+
 <h2>Test Instructions 測驗說明</h2>
-<p>① <b>10 Questions</b><br>
-本測驗共有10題，每次分類隨機抽題。</p>
 
-<p>② <b>Listen carefully.</b><br>
-考官會朗讀英文題目，不顯示題目文字。</p>
+<p><b>1. Ten Questions</b><br>
+每次測驗共有10道隨機英文口說題目。</p>
 
-<p>③ <b>Speak in English.</b><br>
-請使用耳機及麥克風，以英文口頭作答，
-不接受打字回答。</p>
+<p><b>2. Listen Carefully</b><br>
+題目會自動以英文朗讀。
+測驗過程中不顯示英文題目文字。</p>
 
-<p>④ <b>Watch the time.</b><br>
+<p><b>3. Speak in English</b><br>
+必須使用麥克風，以英文口頭回答。
+不接受打字作答。</p>
+
+<p><b>4. Watch the Time</b><br>
 第1–5題：每題15秒。<br>
 第6–10題：每題30秒。<br>
-朗讀完畢後開始倒數。</p>
+題目朗讀完畢後才開始計時。</p>
 
-<p>⑤ <b>Say STOP.</b><br>
-回答完畢請說 STOP。
-時間到也會自動進入下一題。</p>
+<p><b>5. Finish Your Answer</b><br>
+回答完畢後按 Finish Answer。
+時間到會自動結束該題。</p>
 
-<p>⑥ <b>Finish early.</b><br>
-你可以提前結束測驗，保留已完成的作答紀錄。</p>
+<p><b>6. Finish Early</b><br>
+你可以隨時提前結束測驗，
+系統會保留已完成的錄音。</p>
 
-<p>⑦ <b>Review your answers.</b><br>
-結束後可以查看語音辨識的作答紀錄。
-本測試版尚未提供 AI 評分。</p>
+<p><b>7. Review Your Performance</b><br>
+測驗結束後可以重聽自己的答案、
+下載錄音及查看基本作答回饋。
+本版本尚未提供 AI 語言評分。</p>
 
-<p><small>請允許麥克風權限。語音辨識可能由瀏覽器服務處理。
-本網站程式不會將姓名或成績上傳至教師資料庫。</small></p>
 </div>
 
 <label>Class 班級</label>
-<input id="className" placeholder="例如：201">
+<input id="className"
+placeholder="例如：201">
 
 <label>Student Number 座號</label>
-<input id="studentNumber" type="number"
-min="1" max="99" placeholder="例如：15">
+<input id="studentNumber"
+type="number" min="1" max="99"
+placeholder="例如：15">
 
-<label>Student Name 姓名</label>
-<input id="studentName" placeholder="請輸入姓名或學生代碼">
+<label>Student Name 學生姓名或代碼</label>
+<input id="studentName"
+placeholder="建議使用學生代碼">
+
+<div class="notice">
+本網站會在你的裝置上保存口說錄音。
+目前不會將錄音或學生資料上傳到教師資料庫。
+請勿使用他人的資料。
+使用共用裝置時，完成下載後請清除本機紀錄。
+</div>
 
 <label>
-<input id="agree" type="checkbox"
-style="width:auto">
-我已閱讀說明，並準備好耳機及麥克風。
+<input id="agree"
+type="checkbox" style="width:auto">
+我已閱讀說明，了解錄音用途，
+並準備好耳機及麥克風。
 </label>
 
-<button id="start">Start Speaking Test</button>
-<p id="error" class="warning"></p>
+<button id="prepare">
+Start Speaking Test
+</button>
+
+<button id="recover"
+class="secondary">
+查看先前的本機錄音
+</button>
+
+<button id="clearLocal"
+class="danger">
+清除本機測驗紀錄
+</button>
+
+<p id="homeError" class="error"></p>
+
 </section>
 
-<section id="test" class="hidden center">
-<small>GEPT SPEAKING TEST</small>
-<h2 id="questionNumber"></h2>
-<div class="progress"><div id="bar"></div></div>
+<!-- 麥克風測試 -->
+<section id="micTest" class="hidden center">
 
-<div class="mic" id="mic">🎧</div>
+<div class="symbol">🎙️</div>
+<h2>Microphone Check</h2>
+
+<p>請按下試錄按鈕，並說出：</p>
+
+<h3>Hello, I am ready for the speaking test.</h3>
+
+<p id="micTestStatus">
+請先進行5秒錄音測試。
+</p>
+
+<button id="testRecord">
+開始試錄5秒
+</button>
+
+<audio id="testAudio"
+controls class="hidden"></audio>
+
+<button id="confirmMic"
+class="green" disabled>
+我已重聽錄音，聲音正常
+</button>
+
+<button id="cancelTest"
+class="secondary">
+返回首頁
+</button>
+
+</section>
+
+<!-- 正式測驗 -->
+<section id="exam" class="hidden center">
+
+<div class="small">GEPT SPEAKING TEST</div>
+
+<h2 id="questionNumber">
+Question 1 / 10
+</h2>
+
+<div class="progress">
+  <div id="progressBar"></div>
+</div>
+
+<div id="symbol" class="symbol">🎧</div>
+
 <h2 id="phase">Listen carefully.</h2>
-<div class="timer" id="timer">00:15</div>
+
+<div id="timer" class="timer">00:15</div>
+
 <p id="status"></p>
 
-<button id="audioRetry" class="hidden">
-播放題目
+<div id="meterBox" class="hidden">
+  <div class="small">
+    Microphone Level 即時麥克風音量
+  </div>
+  <div class="meter">
+    <div id="volumeBar"></div>
+  </div>
+  <p id="voiceStatus" class="small"></p>
+</div>
+
+<button id="playRetry"
+class="hidden">
+播放英文題目
 </button>
 
-<button id="micRetry" class="hidden">
-重新啟動麥克風
+<button id="recordRetry"
+class="hidden">
+重新啟動錄音
 </button>
 
-<button id="stopButton" class="secondary" disabled>
+<button id="finishAnswer"
+class="green" disabled>
 Finish Answer 結束本題
 </button>
 
-<button id="finish" class="danger">
+<button id="finishEarly"
+class="danger">
 Finish Test Early 提前結束測驗
 </button>
+
+<h3>Recording Status 錄音保存狀態</h3>
+
+<div id="savedList"></div>
+
 </section>
 
+<!-- 結果頁 -->
 <section id="result" class="hidden">
+
 <h2>Speaking Test Report</h2>
+<h3>個人口說學習紀錄</h3>
+
 <div id="summary"></div>
-<div id="answers"></div>
-<button id="download">下載作答紀錄</button>
-<button onclick="location.reload()">重新開始</button>
+<div id="feedback"></div>
+<div id="report"></div>
+
+<div class="notice">
+本版本的回饋以錄音時間及收音狀態為依據，
+不是英文能力評分。
+發音、文法、字彙及72分通過判定，
+須待 AI 評分服務完成串接後提供。
+</div>
+
+<button onclick="location.reload()">
+返回首頁
+</button>
+
 </section>
+
 </main>
 
 <script>
+
+// ==============================
+// 100道英文題庫
+// ==============================
+
 const bank = [
 [
 "Do you prefer studying alone or with friends? Why?",
@@ -309,402 +497,1157 @@ const bank = [
 ];
 
 const $ = id => document.getElementById(id);
-const Recognition = window.SpeechRecognition ||
-                    window.webkitSpeechRecognition;
 
+const show = id =>
+  $(id).classList.remove("hidden");
+
+const hide = id =>
+  $(id).classList.add("hidden");
+
+let stream = null;
+let audioContext = null;
+let analyser = null;
+let meterInterval = null;
+let timerInterval = null;
+let recorder = null;
+
+let student = {};
 let questions = [];
 let records = [];
 let current = 0;
-let remaining = 15;
-let clock;
-let recognition;
+let sessionId = "";
 let phase = "idle";
-let transcript = "";
-let interim = "";
-let session = 0;
-let turn = 0;
-let student = {};
-let advancing = false;
-let deadline = 0;
+let audioToken = 0;
+let startedAt = 0;
+let peakVolume = 0;
+let loudFrames = 0;
+let busy = false;
+let storageFailed = false;
 
-function speak(text, callback, failure) {
-  speechSynthesis.cancel();
-  const utterance = new SpeechSynthesisUtterance(text);
-  utterance.lang = "en-US";
-  utterance.rate = 0.9;
-  utterance.onend = callback;
-  utterance.onerror = failure;
-  speechSynthesis.speak(utterance);
+// ==============================
+// 本機錄音資料庫
+// ==============================
+
+function openDB() {
+  return new Promise((resolve,reject) => {
+    const request =
+      indexedDB.open("GEPTAudioV2",1);
+
+    request.onupgradeneeded = () => {
+      const db = request.result;
+
+      if (!db.objectStoreNames.contains("answers")) {
+        db.createObjectStore("answers",
+          {keyPath:"id"});
+      }
+    };
+
+    request.onsuccess = () =>
+      resolve(request.result);
+
+    request.onerror = () =>
+      reject(request.error);
+  });
 }
 
-$("start").onclick = async function() {
-  const error = $("error");
-  error.textContent = "";
+async function saveLocal(record) {
+  const db = await openDB();
+
+  return new Promise((resolve,reject) => {
+    const tx =
+      db.transaction("answers","readwrite");
+
+    tx.objectStore("answers").put(record);
+
+    tx.oncomplete = () => {
+      db.close();
+      resolve();
+    };
+
+    tx.onerror = () => {
+      db.close();
+      reject(tx.error);
+    };
+
+    tx.onabort = () => {
+      db.close();
+      reject(tx.error);
+    };
+  });
+}
+
+async function getLocal() {
+  const db = await openDB();
+
+  return new Promise((resolve,reject) => {
+    const tx =
+      db.transaction("answers","readonly");
+
+    const request =
+      tx.objectStore("answers").getAll();
+
+    request.onsuccess = () =>
+      resolve(request.result);
+
+    request.onerror = () =>
+      reject(request.error);
+
+    tx.oncomplete = () => db.close();
+  });
+}
+
+$("clearLocal").onclick = async () => {
+  if (!confirm(
+    "確定刪除這個裝置上的所有測驗錄音？"
+  )) return;
+
+  try {
+    const db = await openDB();
+    const tx =
+      db.transaction("answers","readwrite");
+
+    tx.objectStore("answers").clear();
+
+    tx.oncomplete = () => {
+      db.close();
+      alert("本機錄音已清除。");
+    };
+
+    tx.onerror = () => {
+      db.close();
+      alert("清除失敗，請稍後重試。");
+    };
+
+  } catch(e) {
+    alert("無法清除本機資料。");
+  }
+};
+
+$("recover").onclick = async () => {
+  try {
+    const all = await getLocal();
+
+    if (!all.length) {
+      alert("目前沒有本機錄音。");
+      return;
+    }
+
+    records = all.sort((a,b) =>
+      a.createdAt - b.createdAt);
+
+    hide("home");
+    renderResult(true);
+
+  } catch(e) {
+    alert("無法讀取本機錄音。");
+  }
+};
+
+// ==============================
+// 瀏覽器與設備檢查
+// ==============================
+
+const inApp =
+  /Line\/|FBAN|FBAV|Instagram/i
+    .test(navigator.userAgent);
+
+const compatible =
+  window.isSecureContext &&
+  !!window.MediaRecorder &&
+  !!window.speechSynthesis &&
+  !!navigator.mediaDevices?.getUserMedia;
+
+if (inApp || !compatible) {
+
+  show("browserWarning");
+
+  $("browserWarning").textContent =
+    "目前的瀏覽器可能不支援完整錄音功能。" +
+    "請使用 iPhone/iPad 的 Safari，" +
+    "或 Android 的 Chrome。" +
+    "請勿直接使用 LINE 內建瀏覽器。";
+
+  $("prepare").disabled = true;
+}
+
+function recordingOptions() {
+
+  const types = [
+    "audio/mp4",
+    "audio/webm;codecs=opus",
+    "audio/webm",
+    "audio/ogg;codecs=opus"
+  ];
+
+  for (const type of types) {
+    if (MediaRecorder.isTypeSupported(type)) {
+      return {mimeType:type};
+    }
+  }
+
+  return {};
+}
+
+async function acquireMicrophone() {
+
+  if (stream &&
+      stream.getAudioTracks()
+        .some(t => t.readyState === "live")) {
+    return;
+  }
+
+  stream =
+    await navigator.mediaDevices.getUserMedia({
+      audio:{
+        echoCancellation:true,
+        noiseSuppression:true,
+        autoGainControl:true
+      },
+      video:false
+    });
+
+  const AC =
+    window.AudioContext ||
+    window.webkitAudioContext;
+
+  if (AC) {
+    try {
+      if (audioContext) {
+        await audioContext.close();
+      }
+
+      audioContext = new AC();
+
+      await audioContext.resume();
+
+      analyser =
+        audioContext.createAnalyser();
+
+      analyser.fftSize = 1024;
+
+      const source =
+        audioContext.createMediaStreamSource(stream);
+
+      source.connect(analyser);
+
+    } catch(e) {
+      analyser = null;
+    }
+  }
+}
+
+function releaseMicrophone() {
+
+  clearInterval(meterInterval);
+
+  if (stream) {
+    stream.getTracks().forEach(t => t.stop());
+  }
+
+  stream = null;
+
+  if (audioContext &&
+      audioContext.state !== "closed") {
+    audioContext.close().catch(() => {});
+  }
+
+  audioContext = null;
+  analyser = null;
+}
+
+// ==============================
+// 首頁操作
+// ==============================
+
+$("prepare").onclick = async () => {
 
   if (!$("className").value.trim() ||
       !$("studentNumber").value ||
       !$("studentName").value.trim() ||
       !$("agree").checked) {
-    error.textContent = "請填寫資料並確認測驗說明。";
+
+    $("homeError").textContent =
+      "請填寫資料並確認測驗說明。";
+
     return;
   }
 
-  if (!Recognition || !window.speechSynthesis ||
-      !navigator.mediaDevices?.getUserMedia) {
-    error.textContent =
-      "此瀏覽器不支援必要的語音功能。請嘗試 Safari 或 Chrome。";
-    return;
-  }
-
-  this.disabled = true;
+  $("prepare").disabled = true;
 
   student = {
-    class: $("className").value.trim(),
-    number: $("studentNumber").value,
-    name: $("studentName").value.trim()
+    className:$("className").value.trim(),
+    number:$("studentNumber").value,
+    name:$("studentName").value.trim()
   };
 
   try {
-    const stream = await navigator.mediaDevices.getUserMedia({
-      audio: true
-    });
-    stream.getTracks().forEach(track => track.stop());
+    // 由使用者點擊啟動語音功能
+    const u =
+      new SpeechSynthesisUtterance(
+        "Welcome to the speaking test."
+      );
+
+    u.lang = "en-US";
+    speechSynthesis.speak(u);
+
+    await acquireMicrophone();
+
+    hide("home");
+    show("micTest");
+
   } catch(e) {
-    error.textContent = "無法使用麥克風，請檢查瀏覽器權限。";
-    this.disabled = false;
-    return;
+    $("homeError").textContent =
+      "無法開啟麥克風，請檢查權限。";
+
+    $("prepare").disabled = false;
+    releaseMicrophone();
+  }
+};
+
+// ==============================
+// 通用錄音功能
+// ==============================
+
+function beginRecording(onStart) {
+
+  const chunks = [];
+
+  const rec =
+    new MediaRecorder(stream,recordingOptions());
+
+  let recordingError = null;
+
+  const finished = new Promise(resolve => {
+
+    rec.ondataavailable = event => {
+      if (event.data && event.data.size > 0) {
+        chunks.push(event.data);
+      }
+    };
+
+    rec.onerror = event => {
+      recordingError =
+        event.error || new Error("Recording failed");
+
+      resolve({
+        blob:new Blob([]),
+        error:recordingError
+      });
+    };
+
+    rec.onstop = () => {
+
+      const type =
+        rec.mimeType ||
+        chunks[0]?.type ||
+        "application/octet-stream";
+
+      resolve({
+        blob:new Blob(chunks,{type}),
+        error:recordingError
+      });
+    };
+  });
+
+  rec.onstart = onStart;
+
+  rec.start();
+
+  return {rec,finished};
+}
+
+async function stopRecording(item) {
+
+  if (!item) {
+    return {
+      blob:new Blob([]),
+      error:new Error("No recorder")
+    };
+  }
+
+  try {
+    if (item.rec.state !== "inactive") {
+      item.rec.stop();
+    }
+  } catch(e) {
+    return {blob:new Blob([]),error:e};
+  }
+
+  return Promise.race([
+    item.finished,
+
+    new Promise(resolve =>
+      setTimeout(() => resolve({
+        blob:new Blob([]),
+        error:new Error("Recording timeout")
+      }),8000)
+    )
+  ]);
+}
+
+// ==============================
+// 測驗前試錄
+// ==============================
+
+$("testRecord").onclick = async () => {
+
+  $("testRecord").disabled = true;
+  $("confirmMic").disabled = true;
+  $("cancelTest").disabled = true;
+
+  hide("testAudio");
+
+  try {
+
+    speechSynthesis.cancel();
+
+    await acquireMicrophone();
+
+    $("micTestStatus").textContent =
+      "Recording... 請現在開口說英文。";
+
+    const test = beginRecording(() => {});
+
+    await new Promise(resolve =>
+      setTimeout(resolve,5000)
+    );
+
+    const result = await stopRecording(test);
+
+    if (result.error || result.blob.size < 100) {
+      throw new Error("試錄失敗");
+    }
+
+    $("testAudio").src =
+      URL.createObjectURL(result.blob);
+
+    show("testAudio");
+
+    $("micTestStatus").textContent =
+      "請按播放，確認聽得到自己的英文聲音。";
+
+    $("confirmMic").disabled = false;
+
+  } catch(e) {
+    $("micTestStatus").textContent =
+      "試錄失敗，請重新測試麥克風。";
+  }
+
+  $("testRecord").disabled = false;
+  $("cancelTest").disabled = false;
+};
+
+$("cancelTest").onclick = () => {
+  speechSynthesis.cancel();
+  releaseMicrophone();
+  location.reload();
+};
+
+$("confirmMic").onclick = () => {
+
+  $("testAudio").pause();
+
+  const oldURL = $("testAudio").src;
+
+  if (oldURL.startsWith("blob:")) {
+    URL.revokeObjectURL(oldURL);
   }
 
   questions = bank.map(group =>
-    group[Math.floor(Math.random() * group.length)]
+    group[Math.floor(Math.random()*group.length)]
   );
 
   records = [];
   current = 0;
-  session++;
+  sessionId = crypto.randomUUID ?
+    crypto.randomUUID() :
+    String(Date.now()) + Math.random();
 
-  $("home").classList.add("hidden");
-  $("test").classList.remove("hidden");
+  hide("micTest");
+  show("exam");
 
   showQuestion();
 };
 
+// ==============================
+// 朗讀題目
+// ==============================
+
 function showQuestion() {
-  clearInterval(clock);
-  advancing = false;
-  transcript = "";
-  interim = "";
-  remaining = current < 5 ? 15 : 30;
+
+  phase = "listening";
+  busy = false;
 
   $("questionNumber").textContent =
-    "Question " + (current + 1) + " / 10";
+    "Question " + (current+1) + " / 10";
 
-  $("bar").style.width = current * 10 + "%";
-  $("timer").textContent = "00:" + remaining;
-  $("stopButton").disabled = true;
-  $("micRetry").classList.add("hidden");
+  $("progressBar").style.width =
+    current*10 + "%";
+
+  $("timer").textContent =
+    current < 5 ? "00:15" : "00:30";
+
+  $("symbol").textContent = "🎧";
+
+  $("phase").textContent =
+    "Listen carefully.";
+
+  $("finishAnswer").disabled = true;
+
+  hide("meterBox");
+  hide("recordRetry");
+  hide("playRetry");
 
   playQuestion();
 }
 
 function playQuestion() {
-  const activeSession = session;
-  const activeTurn = ++turn;
-  phase = "listening";
 
-  $("phase").textContent = "Listen carefully.";
-  $("mic").textContent = "🎧";
-  $("status").textContent = "請聆聽英文題目";
-  $("audioRetry").classList.add("hidden");
+  if (phase !== "listening") return;
+
+  const token = ++audioToken;
+  let speakingStarted = false;
+
+  speechSynthesis.cancel();
 
   const numbers = [
     "one","two","three","four","five",
     "six","seven","eight","nine","ten"
   ];
 
-  function failed() {
-    if (session !== activeSession ||
-        turn !== activeTurn ||
+  const u =
+    new SpeechSynthesisUtterance(
+      "Number " + numbers[current] + ". " +
+      questions[current]
+    );
+
+  u.lang = "en-US";
+  u.rate = .9;
+
+  $("status").textContent =
+    "請仔細聆聽英文題目。";
+
+  hide("playRetry");
+
+  const failed = () => {
+    if (token !== audioToken ||
         phase !== "listening") return;
 
     $("status").textContent =
-      "若未聽見題目，請按下播放題目按鈕。";
-    $("audioRetry").classList.remove("hidden");
+      "語音播放未完成，請按下播放題目。";
+
+    show("playRetry");
+  };
+
+  u.onstart = () => {
+    speakingStarted = true;
+  };
+
+  u.onend = () => {
+    if (token !== audioToken ||
+        phase !== "listening") return;
+
+    hide("playRetry");
+    startAnswer();
+  };
+
+  u.onerror = failed;
+
+  speechSynthesis.speak(u);
+
+  setTimeout(() => {
+    if (!speakingStarted) failed();
+  },3500);
+
+  setTimeout(() => {
+    if (token === audioToken &&
+        phase === "listening") {
+      speechSynthesis.cancel();
+      failed();
+    }
+  },45000);
+}
+
+$("playRetry").onclick = playQuestion;
+
+// ==============================
+// 開始正式錄音
+// ==============================
+
+async function startAnswer() {
+
+  if (busy ||
+      phase === "done" ||
+      phase === "answering") return;
+
+  phase = "starting";
+  busy = true;
+
+  hide("recordRetry");
+  hide("playRetry");
+
+  $("status").textContent =
+    "正在啟動錄音…";
+
+  $("phase").textContent =
+    "Get ready to speak.";
+
+  try {
+
+    speechSynthesis.cancel();
+
+    await acquireMicrophone();
+
+    if (phase !== "starting") {
+      busy = false;
+      return;
+    }
+
+    peakVolume = 0;
+    loudFrames = 0;
+
+    const token = audioToken;
+
+    recorder = beginRecording(() => {
+
+      if (phase !== "starting" ||
+          token !== audioToken) return;
+
+      phase = "answering";
+      busy = false;
+
+      startedAt = Date.now();
+
+      $("symbol").textContent = "🎙️";
+
+      $("phase").textContent =
+        "Your turn to speak.";
+
+      $("status").textContent =
+        "● Recording your answer...";
+
+      $("finishAnswer").disabled = false;
+
+      show("meterBox");
+
+      startMeter();
+      startTimer();
+    });
+
+    const activeRecorder = recorder;
+
+    activeRecorder.finished.then(result => {
+      if (recorder === activeRecorder &&
+          (phase === "starting" ||
+           phase === "answering")) {
+
+        recordingProblem(
+          "錄音意外中斷，請重新作答。"
+        );
+      }
+    });
+
+    setTimeout(() => {
+      if (phase === "starting" &&
+          recorder === activeRecorder) {
+        recordingProblem(
+          "錄音未成功啟動，請重新作答。"
+        );
+      }
+    },5000);
+
+  } catch(e) {
+    recordingProblem(
+      "無法啟動錄音，請檢查麥克風。"
+    );
+  }
+}
+
+function recordingProblem(message) {
+
+  phase = "error";
+  busy = false;
+
+  clearInterval(timerInterval);
+  clearInterval(meterInterval);
+
+  if (recorder) {
+    try {
+      if (recorder.rec.state !== "inactive") {
+        recorder.rec.stop();
+      }
+    } catch(e) {}
   }
 
-  speak(
-    "Number " + numbers[current] + ". " + questions[current],
-    function() {
-      if (session === activeSession &&
-          turn === activeTurn &&
-          phase === "listening") startAnswer();
-    },
-    failed
-  );
+  recorder = null;
 
-  setTimeout(failed, 2000);
+  $("status").textContent = message;
+  $("finishAnswer").disabled = true;
+
+  hide("meterBox");
+  show("recordRetry");
 }
 
-$("audioRetry").onclick = playQuestion;
+$("recordRetry").onclick = startAnswer;
 
-function startAnswer() {
-  phase = "starting";
-  $("mic").textContent = "🎙️";
-  $("phase").textContent = "Get ready to speak.";
-  $("status").textContent = "正在啟動語音辨識…";
-  startRecognition();
+// ==============================
+// 即時麥克風音量
+// ==============================
+
+function startMeter() {
+
+  clearInterval(meterInterval);
+
+  if (!analyser) {
+    $("voiceStatus").textContent =
+      "此裝置無法提供音量偵測，仍可錄音。";
+
+    return;
+  }
+
+  const data =
+    new Float32Array(analyser.fftSize);
+
+  meterInterval = setInterval(() => {
+
+    analyser.getFloatTimeDomainData(data);
+
+    let sum = 0;
+
+    for (let i=0;i<data.length;i++) {
+      sum += data[i]*data[i];
+    }
+
+    const rms =
+      Math.sqrt(sum/data.length);
+
+    peakVolume = Math.max(peakVolume,rms);
+
+    if (rms > .015) {
+      loudFrames++;
+    }
+
+    $("volumeBar").style.width =
+      Math.min(100,rms*600) + "%";
+
+    $("voiceStatus").textContent =
+      loudFrames > 0 ?
+      "已偵測到聲音，錄音進行中。" :
+      "尚未偵測到明顯聲音，請靠近麥克風。";
+
+  },100);
 }
 
-function startClock() {
-  deadline = Date.now() + remaining * 1000;
-  clearInterval(clock);
+// ==============================
+// 自動倒數
+// ==============================
 
-  clock = setInterval(() => {
-    remaining = Math.max(
-      0, Math.ceil((deadline - Date.now()) / 1000)
+function startTimer() {
+
+  const limit = current < 5 ? 15 : 30;
+
+  const deadline =
+    Date.now()+limit*1000;
+
+  clearInterval(timerInterval);
+
+  timerInterval = setInterval(() => {
+
+    if (phase !== "answering") return;
+
+    const remaining = Math.max(
+      0,Math.ceil((deadline-Date.now())/1000)
     );
 
     $("timer").textContent =
-      "00:" + String(remaining).padStart(2, "0");
+      "00:" + String(remaining).padStart(2,"0");
 
-    if (remaining <= 0) finishAnswer(false);
-  }, 200);
+    if (remaining <= 0) {
+      finishCurrent(false);
+    }
+
+  },100);
 }
 
-function startRecognition() {
-  const activeTurn = turn;
-  const activeSession = session;
+// ==============================
+// 結束單題並保存錄音
+// ==============================
 
-  const r = new Recognition();
-  recognition = r;
-  r.lang = "en-US";
-  r.continuous = true;
-  r.interimResults = true;
+async function finishCurrent(early) {
 
-  let committed = false;
-  let failed = false;
+  if (busy || phase !== "answering") return;
 
-  const base = transcript;
+  busy = true;
+  phase = "saving";
 
-  function valid() {
-    return session === activeSession &&
-           turn === activeTurn &&
-           recognition === r;
+  clearInterval(timerInterval);
+  clearInterval(meterInterval);
+
+  $("finishAnswer").disabled = true;
+
+  $("status").textContent =
+    "正在完成並保存錄音，請稍候。";
+
+  const duration =
+    Math.round((Date.now()-startedAt)/100)/10;
+
+  const result =
+    await stopRecording(recorder);
+
+  recorder = null;
+
+  if (result.error || result.blob.size < 100) {
+
+    recordingProblem(
+      "錄音檔未成功建立，請重新作答。"
+    );
+
+    if (early) {
+      if (confirm(
+        "本題錄音未成功保存。" +
+        "是否結束並保留先前完成的錄音？"
+      )) {
+        finishExam();
+      }
+    }
+
+    return;
   }
 
-  r.onstart = function() {
-    if (!valid()) return;
-    phase = "answering";
-    $("phase").textContent = "Your turn to speak.";
-    $("status").textContent = "請用英文回答，結束時說 STOP。";
-    $("stopButton").disabled = false;
-    $("micRetry").classList.add("hidden");
-    startClock();
+  const quiet =
+    !!analyser && peakVolume < .015;
+
+  if (quiet && !early) {
+
+    const retry = confirm(
+      "這題錄音音量偏低，可能沒有收到清楚聲音。" +
+      "按確定重新作答；取消則保留此錄音。"
+    );
+
+    if (retry) {
+      recordingProblem(
+        "請確認麥克風後重新作答。"
+      );
+      return;
+    }
+  }
+
+  const record = {
+    id:sessionId+"-"+(current+1),
+    sessionId,
+    student:{...student},
+    number:current+1,
+    question:questions[current],
+    duration,
+    peakVolume,
+    quiet,
+    voiceChecked:!!analyser,
+    blob:result.blob,
+    mimeType:result.blob.type,
+    createdAt:Date.now(),
+    partial:early
   };
 
-  r.onresult = function(event) {
-    if (!valid()) return;
-
-    let finalText = "";
-    let temporary = "";
-
-    for (let i = 0; i < event.results.length; i++) {
-      const text = event.results[i][0].transcript;
-      if (event.results[i].isFinal) {
-        finalText += " " + text;
-      } else {
-        temporary += " " + text;
-      }
-    }
-
-    transcript = (base + " " + finalText).trim();
-    interim = temporary.trim();
-
-    if (/\bstop[.!?]?\s*$/i.test(transcript)) {
-      finishAnswer(false);
-    }
-  };
-
-  r.onerror = function(event) {
-    if (!valid() || phase === "finishing") return;
-
-    if (event.error === "no-speech") return;
-
-    failed = true;
-    clearInterval(clock);
-    phase = "error";
-
-    $("status").textContent =
-      "語音辨識中斷，請重新啟動麥克風：" +
-      event.error;
-
-    $("micRetry").classList.remove("hidden");
-    $("stopButton").disabled = true;
-  };
-
-  r.onend = function() {
-    if (!valid()) return;
-
-    if (!committed) {
-      transcript = (transcript + " " + interim).trim();
-      interim = "";
-      committed = true;
-    }
-
-    if (phase === "answering" && !failed) {
-      if (remaining > 0) {
-        clearInterval(clock);
-        phase = "starting";
-        startRecognition();
-      } else {
-        finishAnswer(false);
-      }
-    }
-  };
+  records.push(record);
 
   try {
-    r.start();
+
+    await saveLocal(record);
+
+    record.savedLocally = true;
+
   } catch(e) {
-    clearInterval(clock);
-    phase = "error";
-    $("status").textContent = "請重新啟動麥克風。";
-    $("micRetry").classList.remove("hidden");
+
+    record.savedLocally = false;
+    storageFailed = true;
+
+    alert(
+      "本機儲存失敗，但錄音仍暫存在目前頁面。" +
+      "結束後請務必下載錄音，不要直接關閉網頁。"
+    );
+  }
+
+  updateSavedList();
+
+  current++;
+  busy = false;
+
+  if (early || current >= 10) {
+    finishExam();
+  } else {
+    showQuestion();
   }
 }
 
-$("micRetry").onclick = startRecognition;
+$("finishAnswer").onclick =
+  () => finishCurrent(false);
 
-function finishAnswer(endTest) {
-  if (advancing) return;
-  advancing = true;
+// ==============================
+// 提前結束整場測驗
+// ==============================
 
-  clearInterval(clock);
-  phase = "finishing";
+$("finishEarly").onclick = () => {
 
-  $("stopButton").disabled = true;
-  $("micRetry").classList.add("hidden");
-  $("status").textContent = "正在儲存答案…";
-
-  try {
-    recognition?.stop();
-  } catch(e) {}
-
-  const activeSession = session;
-
-  setTimeout(() => {
-    if (session !== activeSession) return;
-
-    const answer = (transcript + " " + interim)
-      .replace(/\bstop[.!?]?\s*$/i, "")
-      .trim();
-
-    records.push({
-      number: current + 1,
-      question: questions[current],
-      answer: answer
-    });
-
-    current++;
-
-    if (endTest || current >= 10) {
-      showResult();
-    } else {
-      showQuestion();
-    }
-  }, 1000);
-}
-
-$("stopButton").onclick = () => finishAnswer(false);
-
-$("finish").onclick = function() {
-  if (advancing) return;
+  if (busy) return;
 
   if (!confirm(
-    "確定提前結束？系統將保留目前的作答紀錄。"
+    "確定提前結束測驗？" +
+    "已完成的錄音仍會保留，並提供基本回饋。"
   )) return;
 
-  if (phase === "answering" ||
-      transcript.trim() || interim.trim()) {
-    finishAnswer(true);
+  if (phase === "answering") {
+    finishCurrent(true);
   } else {
-    showResult();
+    finishExam();
   }
 };
 
-function showResult() {
-  session++;
-  phase = "done";
-  clearInterval(clock);
-  speechSynthesis.cancel();
+function updateSavedList() {
 
-  try {
-    recognition?.abort();
-  } catch(e) {}
+  const list = $("savedList");
 
-  $("test").classList.add("hidden");
-  $("result").classList.remove("hidden");
-
-  const answered = records.filter(r => r.answer).length;
-
-  $("summary").textContent =
-    student.class + " 班 " +
-    student.number + " 號 " +
-    student.name +
-    "｜已進行 " + records.length + "/10 題" +
-    "｜有辨識內容 " + answered + " 題" +
-    (records.length === 10 ?
-      "｜完整測驗" : "｜提前結束");
-
-  const answers = $("answers");
-  answers.replaceChildren();
+  list.replaceChildren();
 
   records.forEach(r => {
-    const box = document.createElement("div");
-    box.className = "answer";
 
-    const heading = document.createElement("h3");
-    heading.textContent = "Question " + r.number;
+    const item =
+      document.createElement("div");
 
-    const question = document.createElement("p");
-    question.textContent = r.question;
+    item.className = "savedItem";
 
-    const answer = document.createElement("p");
-    answer.textContent =
-      "Your answer: " +
-      (r.answer || "未辨識到有效答案");
+    const name =
+      document.createElement("span");
 
-    box.append(heading, question, answer);
-    answers.append(box);
+    name.textContent =
+      "Question " + r.number;
+
+    const state =
+      document.createElement("span");
+
+    state.textContent =
+      r.savedLocally ?
+      "✓ 錄音已保存" :
+      "暫存在目前頁面";
+
+    state.className =
+      r.savedLocally ? "success" : "error";
+
+    item.append(name,state);
+    list.append(item);
   });
-
-  const notice = document.createElement("p");
-  notice.textContent =
-    "本版本僅提供語音辨識紀錄，尚未串接 AI 評分。辨識結果可能與實際口說有差異。";
-  answers.append(notice);
 }
 
-$("download").onclick = function() {
-  const report = {
-    student,
-    completed: records.length,
-    status: records.length === 10 ?
-      "complete" : "partial",
-    answers: records
-  };
+// ==============================
+// 結束測驗及學習報告
+// ==============================
 
-  const blob = new Blob(
-    [JSON.stringify(report, null, 2)],
-    {type: "application/json;charset=utf-8"}
+function finishExam() {
+
+  phase = "done";
+  audioToken++;
+
+  clearInterval(timerInterval);
+  clearInterval(meterInterval);
+
+  speechSynthesis.cancel();
+
+  releaseMicrophone();
+
+  hide("exam");
+
+  renderResult(false);
+}
+
+function renderResult(recovered) {
+
+  show("result");
+
+  const summary = $("summary");
+  const feedback = $("feedback");
+  const report = $("report");
+
+  summary.replaceChildren();
+  feedback.replaceChildren();
+  report.replaceChildren();
+
+  const heading =
+    document.createElement("p");
+
+  heading.textContent = recovered ?
+    "先前保存在此裝置的錄音紀錄" :
+    student.className + " 班 " +
+    student.number + " 號 " +
+    student.name +
+    "｜已錄製 " + records.length + "/10 題";
+
+  summary.append(heading);
+
+  if (!recovered) {
+
+    const type = document.createElement("p");
+
+    type.textContent =
+      records.length === 10 &&
+      !records.some(r => r.partial) ?
+      "完整測驗" :
+      "提前結束測驗";
+
+    summary.append(type);
+  }
+
+  if (!records.length) {
+
+    feedback.textContent =
+      "本次尚無有效錄音，暫時無法提供作答分析。" +
+      "建議重新測試麥克風後再練習。";
+
+    return;
+  }
+
+  const total = records.reduce(
+    (sum,r) => sum+r.duration,0
   );
 
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = "GEPT-speaking-report.json";
-  link.click();
+  const average = total/records.length;
 
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-};
+  const short = records.filter(r =>
+    r.duration < (r.number <= 5 ? 5 : 10)
+  ).length;
+
+  const low = records.filter(r => r.quiet).length;
+
+  const feedbackBox =
+    document.createElement("div");
+
+  feedbackBox.className = "instructions";
+
+  const feedbackTitle =
+    document.createElement("h3");
+
+  feedbackTitle.textContent = "基本學習回饋";
+
+  feedbackBox.append(feedbackTitle);
+
+  const messages = [
+    "已成功取得 " + records.length + " 份錄音。",
+    "錄音總時間：" + total.toFixed(1) + " 秒。",
+    "平均每題錄音時間：" +
+      average.toFixed(1) + " 秒。",
+    short ?
+      "有 " + short +
+      " 題錄音時間較短。請重聽確認是否有完整回答及理由。" :
+      "建議重聽每題答案，確認回答是否切題且完整。",
+    low ?
+      "有 " + low +
+      " 題收音偏低，請確認錄音品質。" :
+      "請逐題重聽，確認錄音清晰。",
+    "15秒題：建議使用直接回答、理由及細節。",
+    "30秒題：建議增加理由、例子與完整說明。",
+    "錄音長度不等於實際說話時間，不能直接換算英文能力分數。"
+  ];
+
+  if (storageFailed) {
+    messages.push(
+      "部分錄音未能存入本機資料庫，" +
+      "請在離開頁面前下載。"
+    );
+  }
+
+  messages.forEach(text => {
+
+    const p = document.createElement("p");
+
+    p.textContent = text;
+
+    feedbackBox.append(p);
+  });
+
+  feedback.append(feedbackBox);
+
+  records.forEach(record => {
+
+    const box =
+      document.createElement("div");
+
+    box.className = "reportItem";
+
+    const h =
+      document.createElement("h3");
+
+    h.textContent =
+      "Question " + record.number;
+
+    const q =
+      document.createElement("p");
+
+    q.textContent = record.question;
+
+    const info =
+      document.createElement("p");
+
+    info.className = "small";
+
+    info.textContent =
+      "錄音時間：" + record.duration + " 秒" +
+      (record.quiet ? "｜收音偏低" : "") +
+      (record.partial ? "｜提前結束" : "");
+
+    const player =
+      document.createElement("audio");
+
+    player.controls = true;
+    player.preload = "metadata";
+
+    const url =
+      URL.createObjectURL(record.blob);
+
+    player.src = url;
+
+    const button =
+      document.createElement("button");
+
+    button.className = "secondary";
+
+    button.textContent =
+      "下載第 " + record.number + " 題錄音";
+
+    button.onclick = () => {
+
+      let ext = "audio";
+
+      if (/mp4|aac/.test(record.mimeType)) {
+        ext = "m4a";
+      } else if (/webm/.test(record.mimeType)) {
+        ext = "webm";
+      } else if (/ogg/.test(record.mimeType)) {
+        ext = "ogg";
+      }
+
+      const link =
+        document.createElement("a");
+
+      link.href = url;
+
+      link.download =
+        "GEPT_" + record.sessionId +
+        "_Q" + record.number + "." + ext;
+
+      link.click();
+    };
+
+    box.append(h,q,info,player,button);
+    report.append(box);
+  });
+}
+
+// 離開頁面時停止麥克風
+window.addEventListener("pagehide",() => {
+  clearInterval(timerInterval);
+  clearInterval(meterInterval);
+  speechSynthesis.cancel();
+  releaseMicrophone();
+});
+
 </script>
 </body>
 </html>
